@@ -1085,11 +1085,312 @@ h1 em{letter-spacing:-.045em}
 }
 @media(prefers-reduced-motion:reduce){#moulin .ligne{transition:none}}
 
+/* Les feuilles conservent leurs couleurs et leur relief au-dessus des décors. */
+.brise{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6;contain:strict;user-select:none}
+.brise .leaf{position:absolute;top:0;left:0;transform-origin:49% 53%;will-change:opacity,transform;pointer-events:none}
+.brise .leaf[hidden]{display:none}
+:is(.brise,.feuillage) .ton0{filter:brightness(1.33) saturate(1.15) drop-shadow(2px 6px 5px #27180459)}
+:is(.brise,.feuillage) .ton1{filter:hue-rotate(-29deg) saturate(1.52) brightness(1.71) drop-shadow(2px 5px 5px #30130054)}
+:is(.brise,.feuillage) .ton2{filter:hue-rotate(-11deg) brightness(1.61) saturate(1.22) drop-shadow(3px 4px 3px #24130475)}
+:is(.brise,.feuillage) .ton3{filter:hue-rotate(-42deg) saturate(1.55) brightness(1.46) drop-shadow(2px 5px 4px #280c0459)}
+.hero .flight.a{translate:calc(var(--split,0)*26vw) 0;rotate:calc(var(--split,0)*133deg)}
+.hero .flight.b{translate:calc(var(--split,0)*43vw) calc(var(--split,0)*-7vh);rotate:calc(var(--split,0)*206deg)}
+@media(min-width:1001px){.hero .flight.b{translate:calc(var(--split,0)*3vw) calc(var(--split,0)*-9vh);opacity:calc(1 - var(--split,0)*2.5)}}
+@media(prefers-reduced-motion:reduce){.brise,.feuillage{display:none}}
+#coupe .camera,#coupe .refroidisseur{transition:opacity .32s ease}
+#coupe.recadre .camera{transition:transform .68s cubic-bezier(.36,.03,.19,1),opacity .32s ease}
+#coupe .bainEau{transition:opacity .23s ease}
+@media(prefers-reduced-motion:reduce){
+ #coupe :is(.camera,.refroidisseur,.bainEau,.locator,.circuit){transition:none}
+}
+
+/* Le monogramme ne prend aucune place dans la mise en page de l’accueil. */
+#ouverture-romilly{
+ position:fixed;inset:0;isolation:isolate;z-index:2000;display:grid;place-items:center;
+ color:#f8eaca;background:radial-gradient(ellipse at 47% 40%,#293629 0,#14221e 45%,#091712 78%,#08110f 100%);
+ cursor:pointer;overflow:hidden;touch-action:pan-y;
+}
+#ouverture-romilly:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.075;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H165V165H0Z' filter='url(%23g)' opacity='.93'/%3E%3C/svg%3E")}
+.cr-sceau{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;margin-top:-3svh}
+.cr-pomme{display:block;width:min(36vw,51svh,476px);height:auto;overflow:visible;filter:drop-shadow(0 6px 11px #090a077a);margin:0 auto min(3.1svh,33px)}
+.cr-nom{font-family:var(--serif);font-weight:600;letter-spacing:-.043em;font-size:min(5.15vw,8.2svh,88px);line-height:1.04;text-shadow:0 2px 8px #08100b4f}
+.cr-nom i{font-weight:500;letter-spacing:-.04em}
+.cr-date{color:#ebc88b;letter-spacing:.23em;font-size:clamp(10px,min(1.02vw,1.56svh),16px);text-transform:uppercase;display:flex;align-items:center;gap:1.34em;font-weight:510;margin-top:min(3.35svh,33px)}
+.cr-date b{background:currentColor;width:.43em;height:.43em;transform:rotate(45deg)}
+.cr-date:before,.cr-date:after{content:"";display:block;width:clamp(20px,4.2vw,76px);height:1px;background:linear-gradient(to right,transparent,#ebc88b)}
+.cr-date:after{transform:rotate(180deg)}
+.cr-passer{position:absolute;display:flex;align-items:center;gap:14px;right:max(4vw,16px);bottom:max(4svh,env(safe-area-inset-bottom));padding:12px 8px;font-size:clamp(.84rem,1.01vw,1.15rem);font-weight:480;color:#faf3dc;line-height:1.5}
+.cr-passer svg{transition:transform .28s}
+.cr-passer:hover svg{transform:translateX(5px)}
+.cr-verger,.cr-poussiere{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.cr-verger svg{position:absolute;color:#d4be75;width:min(46vw,73svh);height:auto;opacity:.32;overflow:visible}
+.cr-verger svg:first-child{top:-3%;left:-4%;mask-image:linear-gradient(130deg,black 28%,transparent 90%)}
+.cr-verger svg:last-child{bottom:-4%;right:-3%;transform:rotate(180deg) scale(1.1);mask-image:linear-gradient(130deg,black 24%,transparent 87%)}
+.cr-poussiere i{position:absolute;border-radius:50%;background:#ffde92;box-shadow:0 0 7px 1px #eebe7466}
+@media(max-aspect-ratio:4/5){
+ .cr-pomme{width:min(72vw,43svh)}
+ .cr-nom{font-size:min(9.25vw,6.65svh)}
+ .cr-date{font-size:clamp(8px,2.4vw,14px);gap:1.1em;letter-spacing:.19em}
+ .cr-verger svg{width:78vw}
+ .cr-verger svg:first-child{top:-3%;left:-6%}
+ .cr-verger svg:last-child{bottom:-1%;right:-4%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cr-date{margin-top:3svh;font-size:8.5px}
+ .cr-nom{font-size:8svh}
+ .cr-passer{font-size:.77rem;bottom:2svh}
+}
+
+/* Le calque SVG suit le même cadrage que les photos de la cave. */
+.grange-carte{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:zoom-in;overflow:hidden}
+.grange-carte path{fill:#fff0a1;fill-opacity:0;stroke:#fff9ce;stroke-width:1.75px;stroke-opacity:0;cursor:pointer;pointer-events:fill;transition:fill-opacity .13s,stroke-opacity .13s}
+.grange-carte path:is(.montre,:focus-visible){stroke-opacity:1;fill-opacity:.27;outline:none}
+.travel figcaption{pointer-events:none}
+.voir-grange,.porte-grange{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:550;line-height:1.4;padding:11px 16px}
+.voir-grange{position:absolute;top:17px;right:17px;border-radius:28px;background:#1a221ce6;box-shadow:0 2px 10px #20150633;color:#fff4d8;backdrop-filter:blur(7px)}
+.voir-grange:hover{background:#46571a}
+.voir-grange .ic,.porte-grange .ic{width:18px;height:18px}
+.porte-grange{color:#fff2c6;padding-left:0;margin-top:3px}
+.porte-grange:hover{text-decoration:underline;text-underline-offset:4px}
+#grange{height:min(93dvh,1080px);max-height:96dvh;width:min(96vw,1660px);background:#faf9f2;overflow:hidden;--edge:clamp(18px,2.2vw,40px)}
+#grange[open]{display:flex;flex-direction:column}
+#grange::backdrop{background:#100c08b3;backdrop-filter:blur(8px)}
+.grange-entete,.grange-vues,.grange-pied{display:flex;align-items:center;gap:10px}
+.grange-entete,.grange-pied{justify-content:space-between;padding:18px var(--edge)}
+#grange h2{font-size:clamp(1.7rem,2.6vw,2.9rem)}
+.grange-vues{gap:4px;margin-left:auto}
+.grange-vues button{font-size:clamp(.8rem,1.08vw,1.09rem);font-weight:550;padding:9px 16px;white-space:nowrap;line-height:1.45;border-radius:25px}
+.grange-vues button:hover{background:#eeefdb}
+.grange-vues [aria-pressed=true]{background:#4f620d;color:white}
+#grange .quitter{margin-left:1.2vw;width:41px;height:41px;background:white}
+#grange .quitter:hover{color:white;background:#2f3517}
+.grange-cadre{flex:1;position:relative;min-height:0;overflow:auto hidden;overscroll-behavior:contain;background:#25180b;scrollbar-color:#b9a36f #25180b;scrollbar-width:thin}
+.grange-plan{height:100%;position:relative}
+.grange-plan .grange-carte{cursor:default}
+.grange-pied p{font-weight:540;font-size:clamp(.92rem,1.1vw,1.11rem)}
+.grange-pied small{color:#6b685c;font-size:clamp(.76rem,.97vw,.94rem)}
+.grange-pied .pill{white-space:nowrap}
+.grange-apercu{display:flex;align-items:center;position:fixed;pointer-events:none;z-index:3000;padding:14px 18px 14px 12px;border-radius:17px;gap:13px;width:max-content;max-width:min(315px,88vw);color:#20211b;background:#fffcf3;box-shadow:0 7px 38px #21160950,0 1px 5px #1c120820}
+#grange .grange-apercu{position:absolute;max-width:min(315px,85vw)}
+.grange-apercu small{color:#637321;font-size:.65rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650;line-height:1.4}
+.grange-apercu strong{display:block;font:600 1.24rem/1.09 var(--serif);letter-spacing:-.03em;margin:4px 0}
+.grange-apercu div{line-height:1.32}
+.grange-apercu div span{font-size:.84rem;color:#514e42}
+.grange-art,.grange-picto{width:60px;height:83px;display:grid;place-items:center;flex:none}
+.grange-art .product-art{height:82px;filter:drop-shadow(2px 3px 3px #1c120830)}
+.grange-picto{color:#728320;width:50px;height:50px}
+.grange-picto svg{height:42px;width:42px}
+.mode-mobile{display:none}
+@media(max-width:940px){
+ .grange-entete{flex-wrap:wrap;gap:12px;padding-block:12px}
+ .grange-vues{order:3;flex:0 0 100%;justify-content:center;gap:0}
+ .grange-vues button{font-size:clamp(.7rem,2.92vw,1rem);padding:9px clamp(4px,1.9vw,22px)}
+ .grange-pied{gap:8px;padding-block:14px}
+ .grange-pied .pill{min-height:41px;padding:12px;font-size:.8rem}
+ .voir-grange{font-size:.82rem;padding:9px 14px}
+}
+@media(max-width:680px){
+ #grange{width:100%;height:93svh;--edge:14px}
+ #grange h2{font-size:clamp(1.5rem,7vw,2rem)}
+ #grange .quitter{width:35px;height:35px}
+ .grange-pied p{font-weight:550;font-size:.81rem;line-height:1.32}
+ .grange-pied small{font-size:.7rem;line-height:1.28;display:block;margin-top:5px}
+ .grange-pied .pill{font-size:.75rem;gap:6px;padding:10px}
+ .grange-pied .pill .ic{display:none}
+ .porte-grange{margin-top:0;font-size:.8rem;padding:6px 0}
+ .travel figcaption{font-size:.8rem;bottom:15px;left:15px;padding:8px 13px}
+}
+@media(pointer:coarse),(max-width:680px){
+ .mode-pc{display:none}
+ .mode-mobile{display:block}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .grange-entete{flex-wrap:nowrap;padding-block:6px}
+ .grange-vues{order:initial;flex:auto;justify-content:flex-end}
+ .grange-vues button{padding:7px;font-size:.74rem}
+ #grange .quitter{height:31px;width:31px}
+ #grange h2{font-size:1.16rem}
+ .grange-pied{padding-block:5px}
+ .grange-pied p{font-size:.75rem}
+ .grange-pied small{font-size:.67rem}
+ .grange-pied .pill{min-height:32px;padding:5px 13px}
+ .porte-grange{font-size:.7rem;padding-block:3px}
+}
+@media(max-width:360px){.grange-vues button{font-size:10px;padding:8px 5px}}
+@media(max-height:700px) and (orientation:portrait){.transfert .legende .porte-grange{position:absolute;right:0;top:-7px}}
+.grange-vues button{transition:none}
+.grange-vues button[aria-pressed=true]:hover{background:#4f620d;color:white}
+body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
+
 </style>
 
 
 </head>
 <body>
+<div id="ouverture-romilly" hidden>
+ <div class="cr-verger" aria-hidden="true"></div>
+ <div class="cr-poussiere" aria-hidden="true"></div>
+ <div class="cr-sceau">
+  <svg class="cr-pomme" viewBox="-21 -11 186 139" role="img" aria-label="Le C et le R se rejoignent pour former la pomme des Vergers de Romilly." xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="cr-or" gradientUnits="userSpaceOnUse" x1="7" y1="8" x2="105" y2="119">
+     <stop stop-color="#a16b2e"/><stop offset=".19" stop-color="#fff3ba"/><stop offset=".36" stop-color="#e4b46a"/><stop offset=".55" stop-color="#ba813d"/><stop offset=".68" stop-color="#f2cb82"/><stop offset=".79" stop-color="#ffe2a1"/><stop offset="1" stop-color="#bd8740"/>
+    </linearGradient>
+    <linearGradient id="cr-lumiere" gradientUnits="userSpaceOnUse" x1="-24" y1="0" x2="18" y2="10">
+     <stop stop-color="#fffadb" stop-opacity="0"/><stop offset=".43" stop-color="#fff6ca" stop-opacity=".5"/><stop offset=".55" stop-color="white"/><stop offset=".64" stop-color="#fffce1" stop-opacity=".75"/><stop offset="1" stop-color="#fffed7" stop-opacity="0"/>
+    </linearGradient>
+    <path id="cr-lettres" fill-rule="nonzero"/>
+    <clipPath id="cr-biseaux"><use href="#cr-lettres"/></clipPath>
+    <mask id="cr-ecriture" maskUnits="userSpaceOnUse" x="-25" y="-15" width="200" height="155">
+     <rect x="-25" y="-15" width="200" height="155" fill="white" opacity="0" class="cr-plein"/>
+     <g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1 1">
+      <path d="M56 31L15 15L-6 59L16 104L57 91" pathLength="1"/>
+      <path d="M74 116L78 15" pathLength="1"/>
+      <path d="M68 19L127 14L145 37L119 62L82 61" pathLength="1"/>
+      <path d="M104 60L146 115" pathLength="1"/>
+     </g>
+    </mask>
+   </defs>
+   <g mask="url(#cr-ecriture)" stroke-linejoin="round">
+    <use href="#cr-lettres" transform="translate(.1 .8)" fill="#573e1b" stroke="#3d2c19" stroke-width=".34"/>
+    <use href="#cr-lettres" fill="url(#cr-or)" stroke="#ffedc5" stroke-width=".35"/>
+    <g clip-path="url(#cr-biseaux)">
+     <path class="cr-taille" fill="#ffefb5" opacity=".34"/>
+     <path class="cr-ombre" fill="#56360c" opacity=".28"/>
+    </g>
+    <use href="#cr-lettres" fill="url(#cr-lumiere)"/>
+   </g>
+   <g class="cr-feuille">
+    <path d="M78 27L86 7 105 0 108.5 4.5Z" fill="url(#cr-or)" stroke="#ffe8b6" stroke-width=".36" stroke-linejoin="round"/>
+    <path d="M78 27L105 0 108.5 4.5Z" fill="#fff3b1" opacity=".52"/>
+   </g>
+   <g class="cr-bas">
+    <path d="M0 116L8 100 40 101.5 41.3 104.5Z" fill="url(#cr-or)" stroke="#ffe7b0" stroke-width=".34"/>
+    <path d="M0 116L8 100 40 101.5Z" fill="#fff1ba" opacity=".31"/>
+   </g>
+   <path class="cr-eclat" fill="#fffbea" d="M0 -9Q.4 -.45 8 0Q.4 .42 0 9Q-.42 .44 -8 0Q-.42 -.43 0 -9"/>
+  </svg>
+  <div class="cr-nom">Vergers <i>de</i> Romilly</div>
+  <div class="cr-date"><span>Normandie</span><b></b><span>Depuis 1974</span></div>
+ </div>
+ <button type="button" class="cr-passer" aria-label="Passer l’animation d’ouverture">Passer <svg width="26" height="12" viewBox="0 0 26 12" stroke="currentColor" fill="none" aria-hidden="true"><path d="M0 6H25L19 1M25 6L19 11"/></svg></button>
+</div>
+<script>
+;(()=>{
+ 'use strict'
+ const cover=document.getElementById('ouverture-romilly')
+ if(!cover)return
+ const find=q=>cover.querySelector(q),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const apple=find('.cr-pomme'),shape=find('#cr-lettres'),pen=find('.cr-plein'),strokes=[...cover.querySelectorAll('mask path')]
+ const bright=find('.cr-taille'),dark=find('.cr-ombre'),foil=find('#cr-lumiere'),topLeaf=find('.cr-feuille'),bottomLeaf=find('.cr-bas'),spark=find('.cr-eclat')
+ const caption=find('.cr-nom'),year=find('.cr-date'),garden=find('.cr-verger'),motes=find('.cr-poussiere'),seal=find('.cr-sceau')
+ const clip=x=>Math.min(1,Math.max(0,x)),span=(x,a,b)=>clip((x-a)/(b-a)),smooth=x=>x*x*(3-2*x)
+ const ease=(x,a,b)=>smooth(span(x,a,b)),out=(x,a,b)=>1-(1-span(x,a,b))**3
+ const poly=p=>'M'+p.map(v=>+v.toFixed(2)).join(' ')+'Z'
+ // Facettes des deux lettres puis contours relevés sur l’étui du VSOP.
+ // Chaque sommet de la première colonne se déplace jusqu’à son homologue.
+ const faces=[
+  [[53,25, 12,7, -15,57, 10,111, 55,94, 52,88, 18,98, -1,58, 18,24, 54,32],
+   [78,26, 45,8, 21,48, 50,116, 119,107, 116,104, 57,103, 30,50, 56,24, 76,30]],
+  [[71,13, 84,12, 82,110, 74,110, 68,104],
+   [75,40, 81,39, 63,100, 57,100, 51,88]],
+  [[72,101, 78,57, 77,105],[55,88, 68,66, 61,96]],
+  [[84,13, 87,13, 126,8, 133,11, 153,38, 124,67, 83,66, 83,59, 114,55, 136,38, 121,22, 87,25, 84,25],
+   [77,34, 79,31, 111,10, 116,11, 136,47, 119,76, 115,69, 117,64, 124,43, 109,29, 100,32, 82,38, 76,38]],
+  [[99,19, 122,12, 122,16],[91,31, 108,18, 109,24]],
+  [[132,17, 144,35, 135,26],[114,18, 125,35, 115,26]],
+  [[145,42, 127,58, 135,49],[132,49, 124,62, 126,49]],
+  [[98,66, 115,66, 152,110, 133,110],[103,52, 108,53, 140,110, 120,109]],
+  [[120,82, 143,106, 136,106],[119,83, 132,106, 124,105]]
+ ]
+ const trace=t=>{
+   const p=faces.map(([a,b])=>a.map((v,i)=>v+(b[i]-v)*t))
+   // Les aplats se recouvrent pendant la jonction. Seuls les ajours restent vides.
+   shape.setAttribute('d',p.map((a,i)=>poly([0,2,4,5,6,8].includes(i)?a.slice().reverse().map((_,j,b)=>b[j^1]):a)).join(''))
+   const tri=(k,a,b,c)=>poly([a,b,c].flatMap(i=>p[k].slice(i*2,i*2+2)))
+   bright.setAttribute('d',tri(0,0,1,8)+tri(0,3,4,6)+tri(3,3,4,8)+tri(7,0,1,2))
+   dark.setAttribute('d',tri(0,1,2,7)+tri(0,2,3,6)+tri(3,4,5,8))
+ }
+ // Feuillage gravé dans les deux coins, dessiné à partir des nervures.
+ const engrave=(x,y,r,s)=>{
+   const at=(t,j=0)=>[99*t, -12*Math.sin(Math.PI*t)+j*21*Math.pow(Math.sin(Math.PI*t),.77)*(1.08-t*.19)].map(n=>n.toFixed(1)).join(' ')
+   let d='M0 0Q49 -23 99 0',blade='M0 0'
+   for(let j of [-1,1]){
+    for(let i=1;i<=38;i++)blade+='L'+at((j===1?38-i:i)/38,j*(i%2?.96:1.04))
+    for(let k=0;k<15;k++){
+      const a=.02+k*.054,b=a+.055+.12*Math.sin(a*Math.PI)
+      d+='M'+at(a)+'Q'+at(a+.067,j*.26)+' '+at(b,j*.96)
+    }
+   }
+   return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')"><path d="'+blade+'Z" stroke-width="1.1"/><path d="'+d+'" stroke-width=".58"/></g>'
+ }
+ const branch=(variant)=>{
+   const leaves=variant?[[36,192,87,1.3],[57,169,32,1.23],[65,153,-9,.84],[92,124,69,1.2],[132,92,28,.99],[171,61,65,1.51],[171,61,14,1.3],[224,45,46,.86],[240,36,13,1.38],[317,25,31,1.25],[373,32,10,.79],[45,267,71,1.15]]:[[31,207,80,1.52],[45,173,50,1.39],[80,124,15,1.55],[80,124,74,1.02],[127,93,12,1.36],[151,77,34,1.19],[174,65,-10,1.04],[215,46,43,1.47],[236,39,15,1.87],[285,30,4,1.2],[372,32,25,1.25],[59,157,24,.75]]
+   return '<svg viewBox="0 0 510 380" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.4" d="M22 380Q-4 108 194 51Q339 7 487 42M32 380Q-2 113 199 53Q348 8 487 42M37 193Q52 106 21 9M92 121Q89 76 129 9M182 55Q203 39 218 6"/>'+leaves.map(a=>engrave(...a)).join('')+'</svg>'
+ }
+ function decor(){
+   if(garden.childElementCount)return
+   garden.innerHTML=branch(false)+branch(true)
+   for(let i=1;i<=30;i++){
+     const n=document.createElement('i'),s=.9+i%3*.65
+     n.style.cssText='left:'+((i*37.31)%99)+'%;top:'+((i*61.5)%96+5)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.09+i%6*.067)
+     motes.append(n)
+   }
+ }
+ function paint(ms){
+   const t=ease(ms,1370,2300),settle=ease(ms,1730,2410),height=14*(1-out(ms,0,920))
+   trace(t)
+   pen.setAttribute('opacity',ease(ms,828,992))
+   strokes.forEach((path,i)=>path.setAttribute('stroke-dashoffset',1-out(ms,[30,165,350,568][i],[860,600,916,970][i])))
+   topLeaf.setAttribute('transform','translate(78 27) rotate('+((1-settle)*-39)+') scale('+settle+') translate(-78 -27)')
+   bottomLeaf.setAttribute('transform','translate(41 103) scale('+settle+') translate(-41 -103)')
+   foil.setAttribute('gradientTransform','translate('+(-70+274*ease(ms,1980,3070))+' 0)')
+   spark.setAttribute('transform','translate(105 1) scale('+Math.sin(Math.PI*ease(ms,2160,2790))+')')
+   const path=out(ms,0,950)
+   apple.style.transform='translate('+(-1.7*settle)+'%,'+height+'px) scale('+(.91+.036*path+.115*t)+')'
+   const l=out(ms,1700,2480),g=out(ms,1930,2690)
+   caption.style.opacity=l
+   caption.style.transform='translateY('+((1-l)*14)+'px)'
+   year.style.opacity=g
+   year.style.transform='translateY('+((1-g)*9)+'px)'
+   seal.style.transform='translateY('+((1-ease(ms,1310,2360))*12)+'%) scale('+(1+.02*span(ms,2120,4020)+.03*ease(ms,3650,4340))+')'
+   garden.style.transform='scale('+(1.072-.07*out(ms,0,4300))+')'
+   motes.style.transform='translate3d('+ms*.008+'px,'+(-ms*.013)+'px,0)'
+   cover.style.opacity=1-ease(ms,3650,4340)
+ }
+ let frame=0,timer=0
+ function finish(event){
+   if(event?.type==='scroll'&&(event.target!==document||window.scrollY<2))return
+   cancelAnimationFrame(frame)
+   clearTimeout(timer)
+   cover.hidden=true
+   for(const action of ['wheel','touchmove','keydown','pagehide','scroll'])window.removeEventListener(action,finish,true)
+ }
+ function open(){
+   finish()
+   const replay=location.hash==='#cr'
+   if(!replay&&(location.hash||motion.matches||scrollY>20||performance.getEntriesByType('navigation')[0]?.type==='back_forward'))return
+   if(replay&&scrollY>0)window.scrollTo({top:0,behavior:'instant'})
+   decor()
+   paint(motion.matches?3200:0)
+   cover.hidden=false
+   for(const action of ['wheel','touchmove','keydown','pagehide','scroll'])window.addEventListener(action,finish,{passive:true,capture:true})
+   const begin=performance.now()
+   function loop(now){
+     const ms=Math.max(0,now-begin)
+     if(ms>=4340){finish();return}
+     paint(ms)
+     frame=requestAnimationFrame(loop)
+   }
+   if(!motion.matches)frame=requestAnimationFrame(loop)
+   timer=setTimeout(finish,motion.matches?2600:4700)
+ }
+ cover.addEventListener('click',finish)
+ window.addEventListener('hashchange',()=>location.hash==='#cr'?open():finish())
+ motion.addEventListener('change',finish)
+ open()
+})()
+</script>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
 <defs>
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
@@ -1398,7 +1699,7 @@ h1 em{letter-spacing:-.045em}
    <div><h3>Informations</h3><a href="https://vergersderomilly.com/fr/nous-contacter">Contact</a><a href="https://vergersderomilly.com/fr/content/2-mentions-legales">Mentions légales</a><a href="https://vergersderomilly.com/fr/content/3-conditions-utilisation">Conditions de vente</a><a href="https://vergersderomilly.com/fr/content/14-retours-et-remboursements">Retours</a><a href="https://vergersderomilly.com/fr/content/7-aeu-legal-privacy">Confidentialité</a></div>
   </div>
   <div class="notice">L’abus d’alcool est dangereux pour la santé. À consommer avec modération. Vente d’alcool interdite aux mineurs.</div>
-  <p class="credits">Maquette privée · Logo, photographies des produits et de la ferme et informations issues des <a href="https://vergersderomilly.com/fr/">Vergers de Romilly</a>. Le parcours mêle la photo de l’alambic de Romilly à des scènes illustrées. Le broyeur, la trémie, le pressoir et les cuves illustrent les étapes de fabrication. Leur disposition est indicative. Le schéma de distillation simplifie les conduites internes. Le tracé en pointillé indique une arrivée possible du cidre sur la droite. Les teintes du calvados sont indicatives. Les prix et disponibilités sont à vérifier sur la boutique du producteur.</p>
+  <p class="credits">Maquette privée · Logo, photographies des produits et de la ferme et informations issues des <a href="https://vergersderomilly.com/fr/">Vergers de Romilly</a>. Le parcours mêle la photo de l’alambic de Romilly à des scènes illustrées. Le broyeur, la trémie, le pressoir et les cuves illustrent les étapes de fabrication. Leur disposition est indicative. Le schéma de distillation simplifie les conduites internes. La coupe montre un exemple de refroidissement à contre-courant. Les raccords et le trajet de l’eau à Romilly restent à confirmer. Le tracé en pointillé indique une arrivée possible du cidre sur la droite. Les teintes du calvados sont indicatives. Les prix et disponibilités sont à vérifier sur la boutique du producteur.</p>
  </div>
 </footer>
 <dialog id="catalogue" aria-labelledby="cat-title">
@@ -1806,6 +2107,9 @@ function buildColumn(node){
  grad('red','280c13 60131f:.07 841c2b:.22 a53748:.275 cf7575:.30 8d2431:.36 791326:.42 580b16:.70 480d1a:.78 742132:.89 420d17:.971 200c10')+
  grad('steel','453e39 8d8880:.045 cec2b6:.14 f7eee5:.19 fffdf9:.235 d9d0c5:.26 ab9d91:.29 7a6d68:.31 92857d:.4 c4b8ac:.54 e4ded9:.58 f4eee6:.69 d4d1cb:.73 9f9993:.87 524d4b:.97 97908c')+
  grad('iron','0f0b0a 544f46:.12 201f1d:.25 141414:.58 3a3028:.85 1c1815')+
+ grad('bain','226965 2f827d:.18 256476:.42 155184:.71 1867a3:.94 0e365b',true)+
+ grad('distillat','ffe2b0 fff6dc a0f9dc 80ffda',true)+
+ grad('refletBain','113c52 3bb7d9 b4f3fc 2696cf 0d4969',false)+
  grad('brass','58320c b46e26 f5bc71 fff2b7 b88033 e1a94c f3ca78 75411d')+
  grad('disk','fff5ad ecb95f ca8f32 996426',true)+grad('glass','573828 201515 130e0c 84603d',true)+grad('ivory','b7b2a9 fffef2 f2e7cd',true)+
  grad('yellow','9a4f06 c4780a:.08 f4a82c:.21 ffc55e:.32 fca927:.48 dd8112:.78 a85c08:.96 743707')+
@@ -1815,7 +2119,8 @@ function buildColumn(node){
  '<radialGradient id="'+id+'bolt" cx=".28" cy=".24" r=".75"><stop stop-color="#fffcdc"/><stop offset=".36" stop-color="#dbc098"/><stop offset="1" stop-color="#704827"/></radialGradient>'+
  '<radialGradient id="'+id+'hot"><stop stop-color="#ffdb6c" stop-opacity=".96"/><stop offset=".4" stop-color="#ff7a17" stop-opacity=".9"/><stop offset="1" stop-color="#ff4300" stop-opacity="0"/></radialGradient>'
  const shadow=(x,y,r,h=12)=>el(x,y,r,h,'#130805','opacity=".55"')+el(x,y,r*.89,h*.65,'#100703','opacity=".84"')
- const waterIn='M55 49V328Q55 349 75 349H187',waterOut='M187 413H36'
+ // L’alimentation descend du plafond. Les piquages du refroidisseur sont illustratifs.
+ const waterIn='M42 49V327Q42 349 64 349H156'
  const toCentre='M643 143V110H567Q529 110 529 148V344Q529 372 501 372H462'
  const toLeft='M412 112H372Q348 112 348 137V185Q348 204 327 204H280'
  const warm='M271 238H538Q570 238 602 201H620'
@@ -1826,12 +2131,11 @@ function buildColumn(node){
  const smallA='M189 499H154Q93 499 93 516L101 533'
  const smallB='M221 499Q190 499 169 510L121 533'
  const main='M265 500H298V548H330V560L375 569'
- const water=waterIn+'V413H36'
  const steam='M667 520V427'+repeat(4,i=>'q-17 -20 0 -39t0 -39')+'Q666 110 643 110'+toCentre.slice(toCentre.indexOf('H567'))+'H430V112H412'+toLeft.slice(toLeft.indexOf('H372'))+'H231'
  const cider='M253 301V238H271'+warm.slice(warm.indexOf('H538'))+'V242H650V281H618V319H650V357H618V396H650V436H618V512H631'
  const back=shadow(245,699,101)+shadow(439,712,73)+shadow(645,738,161,19)+
    metal(740,91,21,403,'steel')+el(750.5,91,10.6,3,'fond')+box(738,144,25,5,1,'iron')+box(738,386,25,5,1,'iron')+
-   pipe(warm,12)+seal(305,238)+pipe(waterIn,10)+pipe(waterOut,9)+metal(46,111,18,7,'brass')+metal(47,251,16,6,'brass')+seal(127,349,8)+seal(123,413,7)+
+   pipe(warm,12)+seal(305,238)+pipe(waterIn+'H199',10)+metal(33,111,18,7,'brass')+metal(34,251,16,6,'brass')+seal(127,349,8)+
    pipe('M446 104H481Q491 104 491 115V154Q491 166 503 166H617',4)+pipe('M554 111V62L568 46',4)+
    pipe('M414 393H380Q310 393 310 426V590Q310 652 370 652H415',7)+
    pipe('M282 329H305Q319 329 319 345V369Q319 387 301 387H271',5)+
@@ -1902,11 +2206,13 @@ function buildColumn(node){
    repeat(4,i=>el(x-5+i*3,y-1-i%2,1.14,.86,'#fffdfa','class="gouttelette" style="animation-delay:-'+(i*.17)+'s"'))
  const cuts=group('ecarts',waterFall('M111 575Q111 591 107 608',107,608,'#ffecb8',3)+line('M112 577Q110 591 114 604','#fff3bd',1.2,'class="fil" stroke-dasharray="3 5"'))
  const heart=group('coeur',waterFall('M375 569Q389 579 390 636',390,636,'#ccfff9',2.6))
- const amber='#ffbc4c',blue='#67d8ff',cream='#fff0ce',pink='#ff9184',violet='#d9adff',aqua='#8affe1'
+ const amber='#ffbc4c',blue='#67d8ff',cream='#fff0ce',pink='#ff9184',violet='#d9adff',aqua='#8affe1',tepid='#afefea'
+ const bath=group('bainEau',box(197,332,88,97,5,'bain','stroke="#aadbff" stroke-width="1.6"')+
+   repeat(5,i=>line('M204 '+(345+17*i)+'q18 -8 37 0t38 0','#98e9ff',2.5,'opacity=".83" stroke-dasharray="4 9" class="filet-flux"'+(i%2?' style="animation-direction:reverse"':''))))
  // Les lignes colorées sont des repères animés. Le pointillé du raccord amont indique l'incertitude de sa position.
  const routes=[
    ['f',feed,amber,.00,.075,0],['c',cider,amber,.074,.195,0],['v',steam,cream,.19,.373,1],
-   ['w',water,blue,.0,.162,2],['h',heads,pink,.395,.534,3],['q',tails,violet,.395,.534,5],
+   ['w',waterIn,blue,.0,.125,2],['h',heads,pink,.395,.534,3],['q',tails,violet,.395,.534,5],
    ['a',smallA,pink,.53,.555,3],['b',smallB,violet,.53,.555,5],
    ['s',collection,aqua,.405,.543,4],['e',main,aqua,.543,.574,4]
  ]
@@ -1918,34 +2224,72 @@ function buildColumn(node){
      (dot?'':line(d,'#fff',2.5,'class="filet-flux" stroke-dasharray="'+(k==='v'?'9 17':'2 11')+'"'))+'</g>'
  }).join('')
  const arrow=(x,y,angle,c,size=1)=>sh('M-7 -7L9 0L-7 7L-4 0Z',c,'stroke="#492007" stroke-width=".6" transform="translate('+x+' '+y+') rotate('+angle+') scale('+size+')"')
- const directions=[group('sensCidre',arrow(791,54,180,amber,1.25)+arrow(307,119,90,amber)+arrow(496,238,0,amber)+arrow(618,339,90,amber)),group('sensVapeur',arrow(665,226,-90,cream)+arrow(529,275,90,cream)+arrow(430,216,-90,cream)+arrow(348,156,90,cream)),group('sensEau',arrow(55,149,90,blue,1.2)+arrow(55,280,90,blue,1.2)+arrow(83,413,180,blue))].join('')
+ const directions=[group('sensCidre',arrow(791,54,180,amber,1.25)+arrow(307,119,90,amber)+arrow(496,238,0,amber)+arrow(618,339,90,amber)),group('sensVapeur',arrow(665,226,-90,cream)+arrow(529,275,90,cream)+arrow(430,216,-90,cream)+arrow(348,156,90,cream)),group('sensEau',arrow(42,149,90,blue,1.2)+arrow(42,280,90,blue,1.2)+arrow(95,349,0,blue))].join('')
  const captions=group('annotation',txt(795,34,'Cidre',24,'#ffd583')+txt(127,34,'Eau du puits',24,'#90e3ff')+
    txt(224,137,'Chauffe-cidre',22)+line('M159 147H234V170','#dfbc87',1)+el(234,171,2.6,2.6,'#dfbc87')+
-   txt(85,444,'Sortie',20,'#90e3ff')+
    txt(641,785,'Chaudière',25)+
    txt(99,751,'Têtes et',23,'#ffd3c3')+txt(99,778,'queues',23,'#e4c4fc')+
    txt(312,780,'Eau-de-vie',26,'#acfae5'))
- const pins=[[839,54,18,amber],[641,671,37,cream],[55,69,18,blue],[111,535,26,pink],[375,569,18,aqua],[111,535,26,violet]]
+ const pins=[[839,54,18,amber],[641,671,37,cream],[42,69,18,blue],[111,535,26,pink],[375,569,18,aqua],[111,535,26,violet]]
  const highlights=pins.map(([x,y,r,c],k)=>'<g class="locator" data-stage="'+k+'">'+el(x,y,r,r,c,'opacity=".16"')+el(x,y,r*.89,r*.89,'none','stroke="'+c+'" stroke-width="2.6"')+'</g>').join('')
+ // Ce gros plan est hydraulique et ne prétend pas restituer la tuyauterie de Romilly.
+ const coolingFeed='M65 98V528Q65 563 100 563H329'
+ const coolingReturn='M549 213H828'
+ const coil='M437 102V203Q437 220 466 220C563 220 563 256 440 259'+
+    repeat(4,()=> 'c-119 3 -119 38 0 42s119 38 0 42')+'Q437 596 437 620V709'
+ const runner=(d,color,size)=>pipe(d,size+8)+line(d,'#27180e',size+3)+line(d,color,size)+line(d,'#fff',size*.46,'class="filet-flux" stroke-dasharray="3 23"')
+ const wash=repeat(8,i=>{
+    const d='M'+(324+i*33)+' 590q-9 -32 0 -69t0 -69t0 -69t0 -69t0 -69t0 -47'
+    return line(d,'#b3edf9',2.2,'opacity=".36"')+line(d,'#b3f6ff',4,'opacity=".85" stroke-dasharray="4 22" class="filet-flux courant" style="animation-delay:-'+i*.39+'s"')
+ })
+ const pointer=(d,x,y)=>line(d,'#ffe7c0',1.8)+el(x,y,5,5,'#fff0c7')
+ const waterDetail=group('refroidisseur',
+   shadow(437,647,177,20)+
+   metal(289,160,296,482,'red',8)+
+   el(437,161,148,19,'cu')+metal(289,161,296,23,'cu')+
+   metal(289,614,296,32)+ring(437,174,151)+ring(437,627,151)+
+   box(307,186,260,428,12,'iron','stroke="#ffc588" stroke-width="2"')+
+   box(314,192,246,416,9,'bain')+box(314,192,246,416,9,'refletBain','opacity=".19"')+
+   wash+
+   runner(coolingFeed,blue,11)+runner(coolingReturn,tepid,11)+
+   seal(275,563,14)+seal(598,213,14)+valve(178,563)+
+   arrow(65,216,90,blue,2.1)+arrow(65,439,90,blue,2.1)+arrow(231,563,0,blue,2.1)+arrow(802,213,0,tepid,2.1)+
+   repeat(3,i=>arrow(328,274+i*99,-90,'#c7fcff',1.35)+arrow(545,312+i*99,-90,'#ccffff',1.35))+
+   line(coil,'#0e2031',27,'transform="translate(2 5)" opacity=".55"')+
+   runner(coil,'distillat',11)+
+   arrow(437,130,90,cream,1.55)+arrow(435,343,180,cream,1.4)+arrow(435,469,0,aqua,1.4)+arrow(437,685,90,aqua,1.6)+
+   repeat(5,i=>bolt(298,207+97*i,3.8)+bolt(576,207+97*i,3.8))+
+   txt(127,70,'Eau du puits',34,'#99e4ff')+
+   txt(438,47,'Après le',30,cream)+txt(438,82,'chauffe-cidre',31,cream)+
+   txt(726,146,'Eau',33,tepid)+txt(726,182,'réchauffée',33,tepid)+
+   txt(174,328,'Eau',32,'#99e4ff')+txt(174,366,'froide',32,'#99e4ff')+
+   txt(727,398,'Serpentin',33,cream)+txt(727,436,'en cuivre',33,cream)+
+   pointer('M610 451H577L510 432',510,432)+
+   txt(437,754,'Eau-de-vie',37,aqua))
  const closeLabels=group('etiquettes',txt(94,669,'Têtes et queues',15.8,'#251307')+txt(310,696,'Eau-de-vie',19,'#132122'))
- const styles='<style>#'+id+' .filet-flux{animation:'+id+'flow .88s linear infinite}#'+id+' .fluxv .filet-flux{animation-duration:1.55s}#'+id+' .fil{animation:'+id+'flow .36s linear infinite}#'+id+' .sillage{transform-box:fill-box;transform-origin:center;animation:'+id+'onde 1.65s ease-out infinite}#'+id+' .gouttelette{animation:'+id+'bulle .61s ease-out infinite}#'+id+' .flamme{transform-origin:50% 100%;transform-box:fill-box;animation:'+id+'feu .42s infinite alternate ease-in-out}#'+id+'.still *{animation:none!important}@media(prefers-reduced-motion:reduce){#'+id+' *{animation:none!important}}@keyframes '+id+'flow{to{stroke-dashoffset:-26}}@keyframes '+id+'onde{from{scale:.22;opacity:1}to{scale:2.45;opacity:0}}@keyframes '+id+'bulle{0%{translate:0 2px;opacity:0}30%{opacity:1}100%{translate:0 -4px;opacity:0}}@keyframes '+id+'feu{from{scale:1 .59;opacity:.7}to{scale:1 1.12;opacity:1}}</style>'
- node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 880 803" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Alambic à colonne de Romilly. La chaudière chauffe à droite. Les vapeurs traversent la colonne centrale puis le réfrigérant à gauche. L’eau arrive par le haut. L’arrivée du cidre à droite est supposée. Deux conduites rejoignent la coupelle du bac jaune. Le cœur coule séparément dans le grand bac en inox." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><defs>'+palette+masks+'</defs>'+styles+
-  '<g class="camera">'+back+right+middle+left+tanks+taps+paths+directions+cuts+heart+captions+highlights+closeLabels+'</g></svg>'
+ const styles='<style>#'+id+' .filet-flux{animation:'+id+'flow .88s linear infinite}#'+id+' .filet-flux.courant{animation-duration:1.04s}#'+id+' .fluxv .filet-flux{animation-duration:1.55s}#'+id+' .fil{animation:'+id+'flow .36s linear infinite}#'+id+' .sillage{transform-box:fill-box;transform-origin:center;animation:'+id+'onde 1.65s ease-out infinite}#'+id+' .gouttelette{animation:'+id+'bulle .61s ease-out infinite}#'+id+' .flamme{transform-origin:50% 100%;transform-box:fill-box;animation:'+id+'feu .42s infinite alternate ease-in-out}#'+id+'.still *{animation:none!important}@media(prefers-reduced-motion:reduce){#'+id+' *{animation:none!important}}@keyframes '+id+'flow{to{stroke-dashoffset:-26}}@keyframes '+id+'onde{from{scale:.22;opacity:1}to{scale:2.45;opacity:0}}@keyframes '+id+'bulle{0%{translate:0 2px;opacity:0}30%{opacity:1}100%{translate:0 -4px;opacity:0}}@keyframes '+id+'feu{from{scale:1 .59;opacity:.7}to{scale:1 1.12;opacity:1}}</style>'
+ node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 880 803" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Alambic à colonne de Romilly. La chaudière chauffe à droite. Les vapeurs traversent la colonne centrale puis le réfrigérant à gauche. L’eau du puits arrive par le haut. En coupe, elle circule autour du serpentin et ressort réchauffée. Le sens de circulation et les branchements sont donnés à titre d’exemple. L’arrivée du cidre à droite est supposée. Deux conduites rejoignent la coupelle du bac jaune. Le cœur coule séparément dans le grand bac en inox." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><defs>'+palette+masks+'</defs>'+styles+
+  '<g class="camera">'+back+right+middle+left+tanks+taps+bath+paths+directions+cuts+heart+captions+highlights+closeLabels+'</g>'+waterDetail+'</svg>'
  const svg=node.querySelector('svg'),get=s=>svg.querySelector(s)
  const tracks=routes.map(([k,d,col,start,end,kind])=>[get('#'+id+'reveal'+k),get('.flux'+k),start,end,kind,k])
  const fields=['heat','coeur','ecarts','sensCidre','sensVapeur','sensEau','annotation','etiquettes'].map(c=>get('.'+c))
+ const cooler=get('.refroidisseur'), immersion=get('.bainEau')
  const spots=Array.from(svg.querySelectorAll('.locator')),camera=get('.camera')
  const limit=t=>Math.max(0,Math.min(1,t)),ease=t=>t*t*(3-2*t)
  function draw(progress,reduce=false,stage=0,zoomOverride=null){
    const t=reduce?1:limit(progress)
-   const z=zoomOverride===null?(reduce?Number(stage>=3):ease(limit((t-.562)/.119))):Number(zoomOverride)
+   const detail=stage===2&&zoomOverride===true
+   const z=stage===2?0:zoomOverride===null?(reduce?Number(stage>=3):ease(limit((t-.562)/.119))):Number(zoomOverride)
    svg.classList.toggle('still',reduce||t===0)
+   camera.style.opacity=detail?'0':'1'
+   cooler.style.opacity=detail?'1':'0'
+   immersion.style.opacity=String(limit((t-.108)*50)*(stage===2?1:.32)*(1-.9*z))
    svg.classList.toggle('rapproche',z>.02)
    camera.setAttribute('transform','translate('+(-8*z)+' '+(-676*z)+') scale('+(1+.84*z)+')')
    for(const [mask,line,start,end,kind,k] of tracks){
-     const f=limit((t-start)/(end-start))
+     const f=stage===2&&k==='s'?1:limit((t-start)/(end-start))
      mask.setAttribute('stroke-dashoffset',String((1-f)*2000))
-     const pick=stage===kind||((stage===3||stage===5)&&(k==="a"||k==="b"))
+     const pick=stage===kind||(stage===2&&k==='s')||((stage===3||stage===5)&&(k==="a"||k==="b"))
      const emphasize=k==='a'||k==='b'||k==='e'
      line.style.opacity=String(Math.min(1,f*30)*(pick ? 1 : emphasize ? .64 : k==='w' ? .74 : stage>=3 ? .27 : .45)*(emphasize ? 1 : 1-.85*z))
    }
@@ -2416,9 +2760,10 @@ const apples=Array.from({length:28},(_,i)=>{
  const x=.32+(i+rnd())*.79/28
  return {a:make($('.pommes-sol'),'sprite'),x,start:Math.max(-.13,(x-.45)*.49-rnd()*.12),base:.87+rnd()*.036,size:.74+rnd()*.66,high:rnd()*.29,rot:(rnd()-.5)*122,land:i%4===0}
 })
-const leaves=Array.from({length:19},(_,i)=>{
+const leaves=Array.from({length:10},(_,i)=>{
  let a=make($('.feuillage'),'sprite leaf')
- return {a,x:rnd()*.84+.18,y:rnd()-.25,m:rnd()*5+4,spin:rnd()*690,size:rnd()*.67+.38}
+ a.classList.add('ton'+[1,2,0,0,3,0][i%6])
+ return {a,x:(i+rnd())/10,y:rnd(),m:rnd()*3+4,spin:rnd()*360,size:rnd()*.67+.48}
 })
 let width,height,carW,treeW,farmW,align,startY,run,compact
 function measure(){
@@ -2428,7 +2773,7 @@ function measure(){
  startY=window.scrollY+voyage.getBoundingClientRect().top-align
  run=Math.max(1,voyage.offsetHeight-film.offsetHeight)
  for(const o of apples)o.a.style.width=o.size*Math.min(42,Math.max(16,width*.019))+'px'
- for(const o of leaves)o.a.style.width=o.size*Math.min(85,Math.max(38,width*.058))+'px'
+ for(const o of leaves)o.a.style.width=o.size*Math.min(98,Math.max(51,width*.065))+'px'
 }
 function drive(t){
  const end=width+Math.min(treeW-width,farmW*.11),cam=smooth(t,.36,.95),zoom=smooth(t,.88,1)
@@ -2451,10 +2796,13 @@ function drive(t){
   o.a.style.transform='translate3d('+x+'px,'+y*height+'px,0) translate(-50%,-68%) rotate('+(o.rot-130*(1-fall))+'deg) scale('+(.5+collect*.5)+')'
  }
  for(const o of leaves){
-  const p=((o.y+t*1.43+2)%1.25)-.13
-  const x=(o.x+Math.sin(o.m*p*2.7)*.078)*width-pan*.24
-  o.a.style.opacity=String((1-smooth(t,.39,.61))*(compact?smooth(p,.335,.47):1))
-  o.a.style.transform='translate3d('+x+'px,'+p*height+'px,0) rotate('+(o.spin+510*p)+'deg) scaleX('+(.23+.77*Math.abs(Math.cos(o.spin+p*8)))+')'
+  const u=(o.x+t*(1.08+o.size*.76))%1
+  const p=.13+.63*o.y+.18*u-.126*Math.sin(Math.PI*u)+.065*Math.sin(o.m*u+o.spin)
+  const x=(u*1.26-.13)*width
+  const y=(compact?.32+p*.64:p)*height
+  const visible=(1-smooth(t,.82,1))*smooth(u,.005,.105)*(1-smooth(u,.9,.99))
+  o.a.style.opacity=String(reduced.matches?0:visible*.91)
+  o.a.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+(o.spin+360*u)+'deg) rotateY('+(55*Math.sin(u*11+o.m))+'deg)'
  }
  const enRoute=t>.575
  if(trees.classList.contains('en-route')!==enRoute){
@@ -2508,7 +2856,7 @@ function transferer(t){
 const phases=[
  'Le cidre se réchauffe à gauche, puis descend les plateaux de droite vers la chaudière. Le pointillé indique son arrivée supposée.',
  'À droite, la chaudière chauffe le cidre. Les vapeurs remontent, passent dans la colonne centrale puis gagnent le serpentin à gauche.',
- 'L’eau du puits arrive par le haut. Elle refroidit le serpentin dans un circuit séparé, sans se mélanger à l’eau-de-vie.',
+ 'Le cidre capte une partie de la chaleur des vapeurs. L’eau du puits, qui arrive par le haut, poursuit le refroidissement sans se mêler à l’eau-de-vie.',
  'Les têtes, riches en composés très volatils, sont écartées. À gauche, deux petits tuyaux débouchent dans la même coupelle.',
  'Le cœur coule par le bec de droite dans le grand bac en inox. Seule cette eau-de-vie limpide rejoint les fûts de chêne.',
  'Les queues sont prélevées au bas de la colonne centrale. Elles rejoignent les têtes dans le bac jaune, à gauche.'
@@ -2530,14 +2878,16 @@ function column(t){
  if(k!==lastCircuit)zoomChoice=null
  lastCircuit=k
  const close=zoomChoice??(reduced.matches?k>=3:t>.621)
+ const waterCut=k===2&&close
  drawColumn(t,reduced.matches,k,zoomChoice)
  $$('[data-phase]').forEach(b=>{
    const selected=String(+b.dataset.phase===k)
    if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected)
  })
- put('#explication',phases[k])
+ put('.distillation .surtitre',waterCut?'Le refroidisseur · Exemple de circulation':'Distillation continue · Schéma de principe')
+ put('#explication',waterCut?'Dans cet exemple, l’eau froide remonte autour du serpentin et ressort réchauffée. Le tracé exact des conduites de Romilly reste à confirmer.':phases[k])
  zoomButton.classList.toggle('rapproche',close)
- put('#loupeAlambic span',close?'Vue d’ensemble':'Voir les deux bacs')
+ put('#loupeAlambic span',close?'Vue d’ensemble':k===2?'Voir le serpentin en coupe':'Voir les deux bacs')
 }
 zoomButton.onclick=()=>{
  stop()
@@ -2721,6 +3071,12 @@ document.fonts.ready.then(resizeFilm)
 function ouvrirEtape(){
  const routes={'#lavage':[1,.12],'#broyeur':[1,.395],'#tremie':[1,.958],'#pressoir':[2,.71],'#cuves':[3,.88],'#pompage':[3,.56],'#cidre':[4,.62]}
  if(routes[location.hash])return seek(...routes[location.hash])
+ if(location.hash==='#eau'||location.hash==='#serpentin'){
+   seek(5,lectureAlambic[2])
+   zoomChoice=location.hash==='#serpentin'
+   column(lectureAlambic[2])
+   return
+ }
  if(location.hash!=='#alambic'&&location.hash!=='#collecte')return
  zoomChoice=null
  seek(5,lectureAlambic[location.hash==='#collecte'?4:0])
@@ -2728,6 +3084,444 @@ function ouvrirEtape(){
 window.addEventListener('hashchange',ouvrirEtape)
 if(document.readyState==='complete')ouvrirEtape()
 else window.addEventListener('load',ouvrirEtape,{once:true})
+
+/* Le défilement donne une impulsion au vent. La rafale poursuit sa course,
+   même si l'on relâche la molette ou si le tracteur se déplace en sens inverse. */
+function orchardWind(){
+ const air=document.createElement('div')
+ air.className='brise';air.setAttribute('aria-hidden','true'); document.body.append(air)
+ let previous=Math.max(0,scrollY),travel=0,stamp=-1e4,gust=0,windFrame=0,moving=0,lastPaint=0
+ let avoid=[],screenW=0,screenH=0,ceiling=0,layoutDirty=true,seedWind=1872,boost=0
+ const random=()=>((seedWind=seedWind*16807%2147483647)/2147483647)
+ const active=[],spare=[]
+ const getLeaf=()=>spare.pop()||make(air,'sprite leaf')
+ const remove=i=>{const el=active[i].el; el.hidden=true;spare.push(el);active.splice(i,1)}
+ function stillAir(){
+   cancelAnimationFrame(windFrame);windFrame=0
+   while(active.length)remove(active.length-1)
+   previous=Math.max(0,scrollY);boost=travel=0
+ }
+ const head=$('header'),rail=$('.rail'),band=$('.bandeau'),invite=$('.invitation'),copy=plans.map(p=>$('.legende',p))
+ function layout(){
+   layoutDirty=false
+   screenW=document.documentElement.clientWidth
+   screenH=window.innerHeight
+   ceiling=head.getBoundingClientRect().bottom
+   avoid=[intro,invite,rail,band,copy[currentPlan]].filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.bottom>ceiling&&r.top<screenH)
+ }
+ function burst(now,outdoors){
+   const narrow=screenW<730,cap=narrow?13:18
+   const count=Math.min(cap-active.length,outdoors?(narrow?8:12):(narrow?4:6))
+   if(count<2)return
+   const shift=gust++%3
+   const arc=outdoors?[.62,.76,.53][shift]:.83
+   for(let j=0;j<count;j++){
+     const near=outdoors?(j===0||j===5||j===10):j===0
+     const depth=near?.92+random()*.2:.23+random()*.55
+     const radius=outdoors?Math.min(narrow?83:151,Math.max(60,screenW*(narrow?.167:.103)),screenH*.19):Math.min(83,Math.max(46,screenW*.055))
+     const size=radius*depth
+     const el=getLeaf()
+     const tint=[1,0,2,0,3,2,0,1,3,0,0,2,1][(j+shift*3)%13]
+     el.className='sprite leaf ton'+tint
+     el.hidden=false
+     el.style.cssText='width:'+size.toFixed(1)+'px;opacity:0;z-index:'+Math.round(depth*8)
+     const wide=outdoors?(narrow?.38:.51):.20
+     const entry=j===0?.025:j===1?.535:j<4?.17+random()*.28:-.07-random()*.08
+     active.push({el,size,depth,entry,
+       y:arc+(random()-.5)*wide,
+       lift:(outdoors?(narrow?.13:.245):.094)*(.45+.65*random()),
+       amp:(.037+random()*.082)*(outdoors?1:.52),
+       phase:random()*Math.PI*2,
+       roll:(random()<.58?1:-1)*(.59+random()*1.04),
+       angle:random()*97-6,swirl:random()*3.5+5.4,
+       lag:now+(j<4?j*39:120+random()*640),
+       life:(narrow?2970:3450)*(1.23-.39*depth+random()*.16)*(1-entry*.58),
+       age:0,outdoors
+     })
+   }
+   stamp=now;travel=0
+ }
+ function blow(now){
+   windFrame=0
+   if(reduced.matches||document.hidden){stillAir();return}
+   if(layoutDirty)layout()
+   const dt=Math.max(0,Math.min(64,now-lastPaint));lastPaint=now
+   boost*=Math.exp(-dt/325)
+   const h=screenH-ceiling
+   for(let i=active.length-1;i>=0;i--){
+      const f=active[i]
+      if(now<f.lag)continue
+      f.age+=dt*(1+.38*boost)
+      const u=f.age/f.life
+      if(u>=1){remove(i);continue}
+      const angle=f.phase+f.swirl*u,arc=Math.sin(u*Math.PI)
+      const p=u+.029*(Math.sin(angle)-Math.sin(f.phase))
+      const x=screenW*(f.entry+(1.13-f.entry)*p)
+      const y=ceiling+h*(f.y+u*.094-f.lift*arc+f.amp*Math.sin(angle)+.027*Math.sin(angle*2.15))
+      const spin=f.angle+360*f.roll*u+27*Math.sin(angle)
+      const tilt=59*Math.sin(angle*1.35), lean=32*Math.cos(angle*.92)
+      let visible=smooth(u,0,.065)*(1-smooth(u,.92,1))*(.71+.28*f.depth)
+      for(const rect of avoid){
+        const dist=Math.max(rect.left-x,x-rect.right,rect.top-y,y-rect.bottom)
+        visible*=smooth(dist,-f.size*.15,f.size*.55)
+      }
+      f.el.style.opacity=visible.toFixed(3)
+      f.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) translate(-50%,-50%) perspective(510px) rotateZ('+spin.toFixed(1)+'deg) rotateY('+tilt.toFixed(1)+'deg) rotateX('+lean.toFixed(1)+'deg) scale('+(1+.13*arc).toFixed(3)+')'
+   }
+   if(active.length)windFrame=requestAnimationFrame(blow)
+ }
+ function scrolled(){
+   const y=Math.max(0,scrollY),dy=y-previous
+   previous=y;layoutDirty=true
+   if(dy<=0||reduced.matches||document.hidden||!width||dy>innerHeight*1.6)return
+   if(y>startY+run+innerHeight*.32)return
+   const now=performance.now(),outdoors=y<startY+run*cuts[1]/ends
+   if(now-moving>540)travel=0
+   travel+=dy;moving=now
+   boost=Math.min(1,boost+dy/Math.max(180,innerHeight*.34))
+   const limit=outdoors?1030:1890
+   const trigger=now-stamp>3100?6:innerHeight*(outdoors?.17:.61)
+   if(now-stamp<limit||travel<trigger)return
+   layout()
+   burst(now,outdoors)
+   if(!windFrame&&active.length){lastPaint=now;windFrame=requestAnimationFrame(blow)}
+ }
+ window.addEventListener('scroll',scrolled,{passive:true})
+ window.addEventListener('resize',()=>{layoutDirty=true;previous=Math.max(0,scrollY)},{passive:true})
+ document.addEventListener('visibilitychange',stillAir)
+ reduced.addEventListener('change',stillAir)
+}
+orchardWind()
+
+})()
+
+;(()=>{
+/* Photos de la grange, coordonnées de référence en pixels (1850 × 1233).
+   L’ardoise et la boutique n’ont pas toujours les mêmes formats.
+   Une référence de la boutique ne sert que si son format est identifié. */
+const noms={calvados:'Calvados',cidres:'Cidres fermiers',aperitifs:'Pommeau de Normandie',jus:'Jus de pomme bio',liqueurs:'Liqueurs',spiritueux:'Spiritueux',douceurs:'Confits et confitures',tous:'Toute la gamme',etagere:'L’étagère de la cave'}
+const cible=(key,nom='')=>({key,nom})
+const res=[[],[]]
+let plan=res[0]
+function path(d,ref){
+ const desc=typeof ref==='object'?ref:cible(ref)
+ plan.push({...desc,d})
+}
+const bloc=(x,y,w,h,ref)=>path('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z',ref)
+const cadre=(x,y,X,Y,ref)=>bloc(x,y,X-x,Y-y,ref)
+function flacon(x,y,w,b,ref,f=.35,c=.32,r=.08){
+ const a=w/2,l=w*c/2,h=b-y,t=y+h*f
+ path('M'+(x-l)+' '+y+'H'+(x+l)+'V'+t+'C'+(x+l)+' '+(t+h*r)+' '+(x+a)+' '+(t+h*r)+' '+(x+a)+' '+(t+h*r*2)+'V'+b+'H'+(x-a)+'V'+(t+h*r*2)+'C'+(x-a)+' '+(t+h*r)+' '+(x-l)+' '+(t+h*r)+' '+(x-l)+' '+t+'Z',ref)
+}
+const rang=(xs,y,w,b,ref,f,c,r)=>xs.forEach(x=>flacon(x,y,w,b,ref,f,c,r))
+const age=(a,cl='5 cl')=>cible('calvados','Calvados '+a+' ans · '+cl)
+const etiquette=(cat,nom)=>cible(cat,nom)
+// Les ardoises et les cellules par âge et par volume.
+path('M517 395L705 437V583L516 568Z','calvados')
+;[33,32,50,69].forEach((id,i)=>{
+ const x=[577,613,645,675][i],w=[36,32,30,30][i]
+ bloc(x,447+i*6,w,14,cible('calvados','Calvados '+[4,7,12,25][i]+' ans'))
+})
+;[[33,null,68,69],[null,32,50,null],[52,51,35,72],[95,96,98,99],[age(4),age(7),age(12),age(25)]].forEach((row,j)=>{
+  row.forEach((v,i)=>{
+    if(!v)return
+    const x=[571,610,643,674][i],X=[610,643,674,705][i]
+    const y=[459,479,500,521,542][j]+[0,6,12,17][i]*(1-j*.15)
+    path('M'+x+' '+y+'l'+(X-x)+' '+(4-j*.6)+'v'+(20-i*1.25)+'l'+(x-X)+' '+(-4+j*.6)+'Z',v)
+  })
+})
+path('M767 494L833 504L825 621L760 617Z','aperitifs')
+bloc(766,514,62,15,31);bloc(763,559,63,16,77);bloc(762,575,63,16,94)
+bloc(761,592,63,17,etiquette('aperitifs','Pommeau · 5 cl'))
+path('M884 517L935 524L930 629L880 624Z','jus')
+path('M938 497L1009 509L1007 587L936 580Z','cidres')
+bloc(937,519,68,11,29)
+path('M945 595L998 600V659L945 657Z','liqueurs')
+bloc(948,619,16,17,42);bloc(964,621,13,16,49);bloc(977,621,20,16,103)
+bloc(948,636,16,15,101);bloc(964,637,13,15,100)
+path('M1015 558L1049 563L1047 624L1013 622Z','spiritueux')
+bloc(1014,590,34,25,53)
+// Comptoir principal. Les flacons du premier plan sont tracés en dernier.
+// Sous les silhouettes jointives, la rangée reste visable dans les petits interstices.
+cadre(234,720,286,755,'spiritueux')
+cadre(290,721,337,755,50);cadre(338,718,386,747,32)
+cadre(453,712,535,737,31)
+cadre(547,712,588,735,'cidres')
+cadre(588,701,646,732,cible('cidres','Cidres de la ferme'))
+cadre(646,697,845,724,'cidres')
+path('M48 576L99 582V632H47Z',69)
+path('M139 710L187 707V754H142Z',69)
+path('M187 707L234 705L239 717V752L193 757L187 752Z',68)
+rang([246,270],711,25,758,'spiritueux',.2,.35)
+rang([302,325],709,24,756,50,.24,.42)
+rang([347,359,376,383],706,13,746,32,.21,.53)
+cadre(338,725,365,751,32);cadre(365,724,387,749,32)
+path('M386 686L450 684L452 746L386 750Z',33)
+rang([459,471,478,484,491,498,505,511,517,523,529],685,7,737,31,.32,.7)
+;[459,469,482,494,505,518,525,531].forEach((x,i)=>flacon(x,693,i>5?7:13,742-i,31,.33,.31,.12))
+rang([552,559,565,571,577,583,589],704,7.2,738,'cidres',.24,.65,.045)
+rang([593,604,615,625,636,644],683,11.4,733,etiquette('cidres','Cidres de la ferme'),.19,.47,.12)
+;[653,664,675,685,697,709,719,730,740,750,761,771,781,791,800,807,815,823,830,838,846].forEach((x,i)=>flacon(x,681,i<14?11:8,729-i*.21,'cidres',.23,.47,.11))
+flacon(802,679,17,736,33,.32,.46,.1)
+flacon(817,695,14,735,32,.19,.53)
+flacon(829,695,13,734,32,.19,.53)
+flacon(842,695,16,734,50,.23,.5)
+cadre(850,687,859,731,'calvados')
+cadre(859,688,887,733,68);cadre(887,687,920,733,69)
+// Les dégustations, puis le meuble au fond.
+;[31,52,51,35,72].forEach((id,i)=>flacon([1000,1008,1017,1026,1035][i],663,8.5,699,id,.29,.45,.12))
+;[cible('aperitifs','Pommeau · 5 cl'),age(4),age(7),age(12),age(25)].forEach((v,i)=>flacon([993,1002,1011,1019,1029][i],677,7.5,700,v,.21,.4))
+cadre(1042,666,1055,699,'calvados')
+path('M1092 594L1161 591L1228 602V692L1092 695Z','etagere')
+flacon(1184,576,7.5,601,'etagere')
+plan=res[1]
+// Gros plan du meuble. Chaque case est distincte, y compris les mignonnettes.
+flacon(1091,164,50,301,'calvados',.45,.36,.065)
+cadre(377,383,459,482,101);cadre(459,389,516,482,100)
+const limits=[[555,700],[712,851],[863,1003],[1013,1158],[1196,1343],[1374,1518]]
+const first=[age(25),age(12),age(7),age(4),cible('aperitifs','Pommeau · 5 cl'),cible('spiritueux','Eau-de-vie · 5 cl')]
+const second=[99,98,96,95,94,cible('spiritueux','Eau-de-vie · 10 cl')]
+const third=[72,35,51,52,77,cible('tous','Coffret de la ferme')]
+const bottomRow=[cible('spiritueux','Eau-de-vie'),50,32,33,31,cible('cidres','Cidre de glace')]
+limits.forEach(([l,r],i)=>{
+  cadre(l,[416,425,424,424,428,419][i],r,478,first[i])
+  cadre(l,[527,524,523,522,535,528][i],r,630,second[i])
+  cadre(l,i===5?660:670,r,780,third[i])
+  cadre(l,[816,819,819,788,788,835][i],r,937,bottomRow[i])
+})
+rang([432,483],543,41,632,'liqueurs',.2,.39)
+rang([401,451,499],670,40,785,cible('cidres','Cidre chaud'),.15,.42,.1)
+cadre(377,822,515,938,49)
+// Le contour de chaque bouteille visible de face passe au premier plan.
+const facade=plan.length
+const mignonnettes=[
+ [564,580,597,612,628,644,659,676,691],
+ [719,736,753,772,790,809,827,845],
+ [872,889,905,922,940,957,975,992],
+ [1022,1039,1057,1074,1092,1109,1127,1145],
+ [1205,1223,1241,1260,1278,1296,1314,1332],
+ [1384,1399,1414,1429,1444,1459,1474,1489,1504]
+]
+mignonnettes.forEach((xs,i)=>rang(xs,[419,427,428,427,433,423][i],i===5?14.5:16,470,first[i],.22,.47,.055))
+const empiles=[[570,597,624,652,679],[726,752,780,807,834],[875,902,928,954,980],[1027,1053,1080,1106,1132],[1212,1238,1265,1291,1318],[1389,1416,1442,1468,1494]]
+empiles.forEach((xs,i)=>{
+  for(let j=0;j<3;j++){
+    const y=[542,539,538,539,545,544][i]+j*27
+    xs.forEach((x,k)=>bloc(x-12,y,24,25,second[i]))
+  }
+})
+const bouteilles=[
+ [571,595,619,643,667,691],
+ [723,747,771,794,819,842],
+ [875,898,921,944,967,990],
+ [1025,1048,1071,1094,1117,1140],
+ [1209,1232,1255,1278,1301,1324]
+]
+bouteilles.forEach((xs,i)=>rang(xs,i===4?679:673,22.7,775,third[i],.27,.45,.09))
+rang([395,436,493],842,36,930,49,.16,.41,.068)
+rang([580,620,650,686],840,32,925,bottomRow[0],.18,.36)
+rang([728,765,804,838],828,33,920,50,.24,.42)
+rang([884,919,952,985],834,33,920,32,.21,.39)
+;[1014,1061,1108].forEach(x=>cadre(x,789,x+41,923,33))
+rang([1215,1253,1297],789,38,923,31,.31,.29,.12)
+rang([1400,1458,1496],850,33,924,bottomRow[5],.15,.42,.1)
+for(const z of plan.slice(facade))z.duplicate=true
+
+const photo=$('#visites .travel'),story=$('#story-img')
+const grange=document.createElement('dialog')
+grange.id='grange';grange.setAttribute('aria-labelledby','titre-grange')
+const vues=['La grange','Le comptoir','Les ardoises','L’étagère']
+grange.innerHTML='<div class="grange-entete"><h2 id="titre-grange">La cave <em>de Romilly</em></h2><div class="grange-vues" role="group" aria-label="Choisir le point de vue">'+vues.map((v,i)=>'<button data-vue="'+i+'">'+v+'</button>').join('')+'</div><button class="round quitter" aria-label="Fermer la grange">'+icon('close')+'</button></div><div class="grange-cadre"><div class="grange-plan"></div></div><div class="grange-pied"><div><p class="mode-pc">Survolez une bouteille ou une ardoise, puis cliquez pour la découvrir.</p><p class="mode-mobile">Faites glisser la photo et touchez les produits.</p><small>Les prix en ligne peuvent différer de ceux des ardoises.</small></div><button class="pill primary" data-open="catalogue">'+icon('bag')+'Toute la gamme</button></div>'
+document.body.append(grange)
+const board=$('.grange-plan'),viewport=$('.grange-cadre')
+const aide=document.createElement('div')
+aide.setAttribute('aria-hidden','true');aide.className='grange-apercu';aide.hidden=true
+let last=null,mode=-1,tipWidth=0,tipHeight=0
+const infos=z=>{
+ const p=typeof z.key==='number'?byId(z.key):null, shelf=z.key==='etagere'
+ const name=z.nom||p?.name||noms[z.key]
+ const n=shelf?0:produits.filter(v=>z.key==='tous'||v.cat===z.key).length
+ const description=p?p.format+' · '+p.price:shelf?'Découvrir les quatre rangées':z.nom?'Voir la gamme en ligne':n+' références en ligne'
+ return {name,p,description}
+}
+function unpoint(){
+ last?.classList.remove('montre')
+ last=null;aide.hidden=true
+}
+function pointer(node,x,y){
+ if(!node){unpoint();return}
+ if(last!==node){
+   unpoint();last=node;node.classList.add('montre')
+   const z=node.zone,{name,p,description}=infos(z)
+   const cat=groups.find(g=>g[0]===(p?.cat||z.key))
+   const sample=p?'<span class="grange-art">'+art(p.id)+'</span>':'<span class="grange-picto">'+(cat?'<svg viewBox="0 0 48 48" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+cat[3]+'</svg>':icon(z.key==='etagere'?'zoom':'bag'))+'</span>'
+   aide.innerHTML=sample+'<div><small>'+(p?'Fiche produit':z.key==='etagere'?'Agrandir':'La gamme')+'</small><strong>'+name+'</strong><span>'+description+'</span></div>'
+   const parent=grange.open?grange:document.body
+   if(aide.parentNode!==parent)parent.append(aide)
+   aide.hidden=false
+   tipWidth=aide.offsetWidth;tipHeight=aide.offsetHeight
+ }
+ // Le cartouche reste à côté du curseur et ne capte aucun événement.
+ const pad=12,w=tipWidth,h=tipHeight
+ const bounds=grange.open?grange.getBoundingClientRect():{left:0,top:0,bottom:innerHeight,right:document.documentElement.clientWidth}
+ let xx=x+20,yy=y-h-16
+ if(xx+w+pad>bounds.right)xx=x-20-w
+ if(yy<bounds.top+pad)yy=y+24
+ const clampD=(a,v,b)=>Math.max(a,Math.min(v,b))
+ aide.style.left=(clampD(bounds.left+pad,xx,bounds.right-w-pad)-bounds.left)+'px'
+ aide.style.top=(clampD(bounds.top+pad,yy,bounds.bottom-h-pad)-bounds.top)+'px'
+}
+function selectZone(node){
+ const ref=node.zone.key
+ unpoint()
+ if(ref==='etagere')return enterGrange(3)
+ if(typeof ref==='number')chooseProduct(ref,node)
+ else openShop(ref)
+}
+function maps(n,expanded){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.classList.add('grange-carte')
+ svg.setAttribute('viewBox','0 0 1850 1233')
+ svg.setAttribute('preserveAspectRatio','xMidYMid slice')
+ svg.setAttribute('role','group');svg.setAttribute('aria-label',n?'Produits sur les étagères':'Bouteilles et ardoises de la cave')
+ const known=new Set()
+ svg.innerHTML=res[n].map(z=>{
+   const card=infos(z),text=card.name+' · '+card.description
+   const hide=z.duplicate||known.has(text)
+   known.add(text)
+   return '<path d="'+z.d+'" vector-effect="non-scaling-stroke" '+(hide?'aria-hidden="true"':'role="button" aria-label="'+text+'"')+'/>'
+ }).join('')
+ const paths=[...svg.children]
+ paths.forEach((v,i)=>{v.zone=res[n][i]})
+ svg.onpointermove=e=>{if(e.pointerType!=='touch')pointer(e.target.zone?e.target:null,e.clientX,e.clientY)}
+ svg.onpointerleave=unpoint
+ svg.onclick=e=>{
+   if(e.target.zone){e.stopPropagation();selectZone(e.target)}
+   else if(!expanded)enterGrange(n?3:0)
+ }
+ svg.onfocusin=e=>{
+  if(!e.target.zone||!e.target.matches(':focus-visible'))return
+  const b=e.target.getBoundingClientRect();pointer(e.target,b.left+b.width/2,b.top+b.height/2)
+ }
+ svg.onfocusout=unpoint
+ // Dans le grand format, une entrée par Tab, puis flèches pour viser les produits.
+ if(expanded){
+   const listed=new Set()
+   const usable=paths.filter(o=>{
+     if(o.zone.duplicate)return false
+     const coords=o.getAttribute('d').slice(1).match(/[0-9.]+/g);const b={x:+coords[0],y:+coords[1]}
+     const active=n||mode===0||(mode===1?b.y>644&&b.x<1070:b.y<660&&b.x>=510&&b.x<1060)
+     const entry=infos(o.zone),key=entry.name+' · '+entry.description
+     if(!active||listed.has(key)){o.setAttribute('aria-hidden','true');return false}
+     listed.add(key);o.removeAttribute('aria-hidden');o.setAttribute('role','button');o.setAttribute('aria-label',key)
+     return true
+   })
+   const first=usable[0]
+   if(first)first.setAttribute('tabindex','0')
+
+   svg.onkeydown=e=>{
+     const o=e.target
+     if(!o.zone)return
+     if(['Enter',' '].includes(e.key)){e.preventDefault();selectZone(o);return}
+     if(!['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(e.key))return
+     e.preventDefault();e.stopPropagation()
+     const prev=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1
+     const next=usable[(usable.indexOf(o)+prev+usable.length)%usable.length]
+     o.setAttribute('tabindex','-1');next.setAttribute('tabindex','0')
+     next.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})
+     next.focus({preventScroll:true})
+   }
+ }
+ return svg
+}
+function attach(target,n){
+ const layer=maps(n,false)
+ const btn=document.createElement('button')
+ btn.className='voir-grange'
+ btn.innerHTML=icon('zoom')+(n?'Explorer l’étagère':'Explorer la grange')
+ btn.onclick=()=>enterGrange(n?3:0)
+ target.append(layer,btn)
+ return [layer,btn]
+}
+attach(photo,0)
+const devices=attach(story,1)
+function syncStory(){
+ const on=prevItem===4
+ devices.forEach(item=>item.style.display=on?'':'none')
+}
+new MutationObserver(syncStory).observe($('img',story),{attributes:true,attributeFilter:['src']})
+syncStory()
+const imageUrls=[$('img',photo).getAttribute('src'),null]
+const fresh=()=>{if(mode===3&&!imageUrls[1])imageUrls[1]=artShelf}
+const views=[
+ // Point visé, largeur minimale à voir, amplitude verticale, largeur utile sur écran tactile.
+ [750,605,1490,777,740],
+ [609,698,996,280,1480],
+ [784,529,580,314,900],
+ [945,592,1260,748,865]
+]
+function sizeGrange(){
+ if(!grange.open||mode<0)return
+ const w=viewport.clientWidth,h=viewport.clientHeight
+ if(!w||!h)return
+ const [cx,cy,zoneW,zoneH,minW]=views[mode]
+ const target=mode===1&&w>=950?w:minW
+ const view=Math.max(w,target)
+ const scale=Math.min(view/zoneW,Math.max(h/zoneH,target/zoneW))
+ const extent=Math.max(w,Math.round(zoneW*scale))
+ const vh=Math.min(1233,h/scale),vw=Math.min(1850,extent/scale)
+ const ox=Math.max(0,Math.min(1850-vw,cx-vw/2))
+ const oy=Math.max(0,Math.min(1233-vh,cy-vh/2))
+ board.style.width=extent+'px'
+ const svg=$('svg',board)
+ svg.setAttribute('viewBox',[ox,oy,vw,vh].join(' '))
+ svg.setAttribute('preserveAspectRatio','xMidYMid meet')
+ viewport.scrollLeft=(extent-w)*(mode===1?.02:mode===0?.52:.5)
+}
+const artShelf=imgAsset.info3
+function setView(i){
+ if(i===mode){sizeGrange();return}
+ unpoint();mode=i;fresh()
+ $$('[data-vue]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ const shelf=i===3
+ const svg=maps(+shelf,true)
+ const picture=document.createElementNS(svg.namespaceURI,'image')
+ picture.setAttribute('href',imageUrls[+shelf]);picture.setAttribute('width',1850);picture.setAttribute('height',1233);picture.setAttribute('preserveAspectRatio','none');picture.setAttribute('aria-hidden','true')
+ svg.prepend(picture)
+ board.replaceChildren(svg)
+ sizeGrange()
+ anim(board,[{opacity:.68},{opacity:1}],330)
+}
+function enterGrange(i){
+ unpoint()
+ if(!grange.open)grange.showModal()
+ setView(i)
+}
+$$('[data-vue]').forEach((button,i)=>button.onclick=()=>setView(i))
+new ResizeObserver(sizeGrange).observe(viewport)
+viewport.addEventListener('scroll',()=>{if(!document.activeElement?.zone)unpoint()},{passive:true})
+window.addEventListener('scroll',unpoint,{passive:true})
+window.addEventListener('resize',unpoint,{passive:true})
+grange.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()})
+grange.addEventListener('close',()=>{unpoint();if(location.hash==='#grange')history.replaceState(null,'',location.pathname+location.search+'#visites')})
+$('.quitter',grange).onclick=()=>grange.close()
+grange.onclick=e=>{
+ if(e.target!==grange)return
+ const {left,top,right,bottom}=grange.getBoundingClientRect()
+ if(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)grange.close()
+}
+const visite=document.createElement('button')
+visite.className='porte-grange';visite.innerHTML=icon('zoom')+'Explorer la grange'
+visite.onclick=()=>enterGrange(0)
+$('.transfert .legende').append(visite)
+function checkGrange(){
+ if(location.hash!=='#grange')return
+ $('#visites').scrollIntoView({block:'start',behavior:'instant'})
+ enterGrange(0)
+}
+window.addEventListener('hashchange',checkGrange)
+if(document.readyState==='complete')checkGrange()
+else window.addEventListener('load',checkGrange,{once:true})
 
 })()
 
