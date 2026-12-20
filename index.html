@@ -1134,8 +1134,6 @@ h1 em{letter-spacing:-.045em}
 .choix-boisson button{padding:4px 0 7px;font-size:clamp(.93rem,1.34vw,1.42rem);border-bottom:2px solid transparent;color:#fff9ebc2;font-weight:600}
 .choix-boisson button[aria-pressed=true]{color:#ffcf80;border-color:currentColor}
 .conditionnement .atelier{margin-top:1.7cqh}
-.choix-filtre{display:flex;gap:10px;font-size:clamp(.83rem,1.08vw,1.17rem);align-items:center;margin-top:1.8cqh;width:fit-content;cursor:pointer}
-.choix-filtre input{width:1.1em;height:1.1em;accent-color:#ffc575}
 .conditionnement .legende p:not(.surtitre){margin-top:1.7cqh;min-height:4.7em}
 #embouteilleuse{filter:drop-shadow(2px 12px 12px #100701b5);left:48%;width:48%;height:80%;top:10%}
 .jalons button{font-size:clamp(.69rem,.93vw,1.1rem)}
@@ -1157,7 +1155,7 @@ h1 em{letter-spacing:-.045em}
  .piece:before{top:73%}
  .conditionnement .legende{top:3.4%;width:auto}
  .conditionnement .legende h2{font-size:min(8.4vw,6.1cqh)}
- .choix-boisson,.choix-filtre,.conditionnement .legende p:not(.surtitre),.conditionnement .atelier{margin-top:1.13cqh}
+ .choix-boisson,.conditionnement .legende p:not(.surtitre),.conditionnement .atelier{margin-top:1.13cqh}
  .choix-boisson button{font-size:.91rem;padding-bottom:4px}
  .conditionnement .legende p:not(.surtitre){min-height:0;line-height:1.4;font-size:clamp(.8rem,3.7vw,1.03rem)}
  .conditionnement .fiche-film{margin-top:.7cqh;font-size:.81rem}
@@ -1178,38 +1176,33 @@ h1 em{letter-spacing:-.045em}
  .arrivee{font-size:3.9cqh}
  .conditionnement .legende{top:50%;width:43%}
  .conditionnement .legende h2{font-size:8cqh}
- .choix-boisson,.choix-filtre,.conditionnement .legende p:not(.surtitre),.conditionnement .atelier{margin-top:.9cqh}
+ .choix-boisson,.conditionnement .legende p:not(.surtitre),.conditionnement .atelier{margin-top:.9cqh}
  .conditionnement .legende p:not(.surtitre){min-height:0;font-size:min(1.57vw,4cqh)}
- .conditionnement .fiche-film,.choix-boisson button,.choix-filtre,.conditionnement .atelier button{padding-block:3px;font-size:clamp(.55rem,1.42vw,.85rem);margin-top:.5cqh}
+ .conditionnement .fiche-film,.choix-boisson button,.conditionnement .atelier button{padding-block:3px;font-size:clamp(.55rem,1.42vw,.85rem);margin-top:.5cqh}
  #embouteilleuse{left:50%;width:48%;height:90%;top:5%}
  .jalons button{font-size:min(1.16vw,.73rem)}
 }
-#filtreSecret .passe{animation:passeFiltre .62s linear infinite}
-#filtreSecret .filament{animation-duration:1.55s}
-#filtreSecret .parFiltre,#filtreSecret .bypass,#filtreSecret .aiguilleFiltre{transition:opacity .32s,transform .32s}
-#filtreSecret svg:not(.contourne) .bypass,#filtreSecret .contourne .parFiltre{opacity:.08}
-#filtreSecret .contourne .aiguilleFiltre{transform:rotate(180deg)}
-#filtreSecret{filter:drop-shadow(1px 12px 13px #130a03ad)}
+#filtreCidre .passe{animation:passeFiltre .62s linear infinite}
+#filtreCidre{filter:drop-shadow(1px 12px 13px #130a03ad)}
 @keyframes passeFiltre{to{stroke-dashoffset:-74}}
-@media(prefers-reduced-motion:reduce){#filtreSecret .passe{animation:none}.machine,#filtreSecret *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#filtreCidre .passe{animation:none}.machine,#filtreCidre *{transition:none!important}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
- #filtreSecret{width:96%;height:52%;top:auto;bottom:2%;left:2%}
- .option-filtre .legende,.avant-filtre .legende{top:3.3%}
+ #filtreCidre{width:96%;height:52%;top:auto;bottom:2%;left:2%}
+ .scene-filtre .legende,.avant-filtre .legende{top:3.3%}
 }
 @media(max-height:540px) and (orientation:landscape){
- #filtreSecret{width:49%;left:48%;top:5%;height:90%}
- .option-filtre .legende,.avant-filtre .legende{top:50%}
+ #filtreCidre{width:49%;left:48%;top:5%;height:90%}
+ .scene-filtre .legende,.avant-filtre .legende{top:50%}
 }
 .destinations-cidre{display:flex;align-items:center;gap:clamp(12px,2.1vw,38px)}
-.choix-filtration button[aria-pressed=true]{background:#ffcf80;color:#241505;border-color:#ffcf80}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .destinations-cidre .fiche-film{font-size:.84rem;margin-top:1cqh}
- .option-filtre .legende p:not(.surtitre),.avant-filtre .legende p:not(.surtitre){font-size:clamp(.81rem,3.54vw,.98rem);line-height:1.42}
+ .scene-filtre .legende p:not(.surtitre),.avant-filtre .legende p:not(.surtitre){font-size:clamp(.81rem,3.54vw,.98rem);line-height:1.42}
  .transfert .porte-grange{margin-top:1cqh}
  .transfert .legende p:not(.surtitre){margin-top:1.2cqh}
 }
 @media(max-height:700px) and (orientation:portrait){
- #filtreSecret{height:45%}
+ #filtreCidre{height:45%}
  #citernes{height:46%;bottom:1%}
  .transfert .porte-grange{font-size:.76rem;margin-top:1cqh}
 }
@@ -1582,7 +1575,7 @@ body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
      <p class="surtitre">La préparation des pommes</p>
      <h2>Du fruit<br><em>à la pulpe.</em></h2>
      <div class="etats atelier" role="group" aria-label="Suivre les pommes">
-      <button data-fruit="0">Lavage</button><button data-fruit="1">Tapis</button><button data-fruit="2">Vis sans fin</button>
+      <button data-fruit="0">Arrivée</button><button data-fruit="1">Montée</button><button data-fruit="2">Vis sans fin</button>
       <button data-fruit="3">Broyeur</button><button data-fruit="4">Pompe</button><button data-fruit="5">Tambour</button>
      </div>
      <p id="aLaRape"></p>
@@ -1593,7 +1586,7 @@ body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
     <div class="legende">
      <p class="surtitre">Le pressage</p>
      <h2>Le premier<br><em>jus.</em></h2>
-     <p>Le tambour horizontal presse la râpure. Le jus, qu’on appelle le moût, s’écoule dans une conduite qui rejoint la grange.</p>
+     <p>Le pressage sépare le jus de la pulpe. Ce jus fraîchement pressé, le moût, rejoint les cuves de la grange.</p>
      <div class="liens-pressage"><button class="fiche-film" data-item="64">Découvrir le jus Judor</button><button class="fiche-film" data-destination="jus">Suivre la mise en bouteille du jus →</button></div>
     </div>
    </div>
@@ -1620,15 +1613,12 @@ body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
      <div class="liens-pressage"><button class="fiche-film" data-item="21">Découvrir le cidre brut</button><button class="fiche-film" data-destination="filtre">Voir la filtration →</button></div>
     </div>
     </div>
-    <div class="option-filtre" hidden>
-     <div class="dessin" id="filtreSecret"></div>
+    <div class="scene-filtre" hidden>
+     <div class="dessin" id="filtreCidre"></div>
      <div class="legende">
       <p class="surtitre">De la grange à l’atelier</p>
-      <h2>Le secret<br><em>du filtre.</em></h2>
-      <div class="etats choix-filtration" role="group" aria-label="Choisir le trajet du cidre avant l’atelier">
-       <button data-filter="1">Avec filtration</button><button data-filter="0">Passage direct</button>
-      </div>
-      <p id="secretTexte"></p>
+      <h2>La <em>filtration.</em></h2>
+      <p>Dans l’atelier, suivez le cidre jusqu’à l’alambic ou à l’embouteilleuse.</p>
       <div class="destinations-cidre">
        <button class="fiche-film" data-destination="alambic">← L’alambic</button>
        <button class="fiche-film" data-destination="ligne">L’embouteillage →</button>
@@ -1640,7 +1630,7 @@ body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
     <div class="atelier-fond"></div>
     <div class="piece">
      <div class="titre-piece">
-      <p class="surtitre" id="entree-atelier">Depuis les cuves de la grange</p>
+      <p class="surtitre">Depuis les cuves de la grange</p>
       <h2>Deux circuits, <em>une même pièce.</em></h2>
      </div>
      <button class="poste poste-gauche" data-destination="alambic" aria-label="À gauche, visiter l’alambic">
@@ -1838,7 +1828,7 @@ body:has(.grange-carte:hover) .brise{opacity:.12;transition:opacity .22s}
    <div><h3>Informations</h3><a href="https://vergersderomilly.com/fr/nous-contacter">Contact</a><a href="https://vergersderomilly.com/fr/content/2-mentions-legales">Mentions légales</a><a href="https://vergersderomilly.com/fr/content/3-conditions-utilisation">Conditions de vente</a><a href="https://vergersderomilly.com/fr/content/14-retours-et-remboursements">Retours</a><a href="https://vergersderomilly.com/fr/content/7-aeu-legal-privacy">Confidentialité</a></div>
   </div>
   <div class="notice">L’abus d’alcool est dangereux pour la santé. À consommer avec modération. Vente d’alcool interdite aux mineurs.</div>
-  <p class="credits">Maquette privée · Logo, photographies des produits et de la ferme et informations issues des <a href="https://vergersderomilly.com/fr/">Vergers de Romilly</a>. Le parcours mêle la photo de l’alambic de Romilly à des scènes illustrées. Le parcours de la pomme, les huit cuves de la grange et l’atelier sont illustrés. Les équipements, les numéros et le tracé des conduites sont schématiques. La filtration est présentée comme une option. Le schéma de distillation simplifie les conduites internes. La coupe montre un exemple de refroidissement à contre-courant. Les raccords et le trajet de l’eau à Romilly restent à confirmer. Le tracé en pointillé indique une arrivée possible du cidre sur la droite. Les teintes du calvados sont indicatives. Les prix et disponibilités sont à vérifier sur la boutique du producteur.</p>
+  <p class="credits">Maquette privée · Logo, photographies des produits et de la ferme et informations issues des <a href="https://vergersderomilly.com/fr/">Vergers de Romilly</a>. Le parcours associe une photographie de l’alambic de Romilly à des scènes illustrées. Le trajet du tracteur, les équipements, la disposition des cuves et les conduites sont représentés de façon schématique. La filtration est illustrée sans détailler le procédé de la ferme. Les circuits internes de l’alambic, l’arrivée du cidre et la circulation de l’eau sont donnés à titre d’exemple. Les teintes du calvados sont indicatives. Les prix et disponibilités sont à vérifier sur la boutique du producteur.</p>
  </div>
 </footer>
 <dialog id="catalogue" aria-labelledby="cat-title">
@@ -2246,6 +2236,11 @@ function buildColumn(node){
  grad('red','280c13 60131f:.07 841c2b:.22 a53748:.275 cf7575:.30 8d2431:.36 791326:.42 580b16:.70 480d1a:.78 742132:.89 420d17:.971 200c10')+
  grad('steel','453e39 8d8880:.045 cec2b6:.14 f7eee5:.19 fffdf9:.235 d9d0c5:.26 ab9d91:.29 7a6d68:.31 92857d:.4 c4b8ac:.54 e4ded9:.58 f4eee6:.69 d4d1cb:.73 9f9993:.87 524d4b:.97 97908c')+
  grad('iron','0f0b0a 544f46:.12 201f1d:.25 141414:.58 3a3028:.85 1c1815')+
+ grad('bainCidre','a8420a 913b0d:.32 b95b0c:.62 ffbd4a',true)+
+ grad('chauffeJus','ff8937 ffa637 ffd66e',true)+
+ grad('vapeurTiede','fff3ce fff2cc:.40 fde5ab:.75 f8f3da',true)+
+ grad('condensation','f8f3da b3f2e7:.4 80ffda:.72 80ffda',true)+
+ grad('plateaux','481a0a 8d411e 68270a',true)+
  grad('bain','226965 2f827d:.18 256476:.42 155184:.71 1867a3:.94 0e365b',true)+
  grad('distillat','ffe2b0 fff6dc a0f9dc 80ffda',true)+
  grad('refletBain','113c52 3bb7d9 b4f3fc 2696cf 0d4969',false)+
@@ -2259,22 +2254,27 @@ function buildColumn(node){
  '<radialGradient id="'+id+'hot"><stop stop-color="#ffdb6c" stop-opacity=".96"/><stop offset=".4" stop-color="#ff7a17" stop-opacity=".9"/><stop offset="1" stop-color="#ff4300" stop-opacity="0"/></radialGradient>'
  const shadow=(x,y,r,h=12)=>el(x,y,r,h,'#130805','opacity=".55"')+el(x,y,r*.89,h*.65,'#100703','opacity=".84"')
  // L’alimentation descend du plafond. Les piquages du refroidisseur sont illustratifs.
- const waterIn='M42 49V327Q42 349 64 349H156'
+ const waterIn='M42 49V395Q42 418 65 418H205'
+ const waterOut='M276 344H333'
  const toCentre='M643 143V110H567Q529 110 529 148V344Q529 372 501 372H462'
  const toLeft='M412 112H372Q348 112 348 137V185Q348 204 327 204H280'
  const warm='M271 238H538Q570 238 602 201H620'
- const feed='M851 54H716Q692 54 682 36Q673 18 648 18H338Q307 18 307 49V273Q307 301 276 301H253'
+ const feed='M851 54H716Q692 54 682 36Q673 18 648 18H338Q307 18 307 49V273Q307 301 281 301H270'
  const heads='M423 112H372Q348 112 348 137V185Q348 204 327 204H191Q156 204 156 238V465Q156 481 181 481H189V499'
  const tails='M430 389H348Q323 389 323 414V459Q323 481 298 481H221V499'
- const collection='M231 204C168 204 168 232 238 233S303 263 239 264S182 293 242 294S303 324 243 325S189 356 243 357S301 390 243 391S189 423 243 424Q265 424 265 453V500'
+ // Deux zones du même tube. Le cidre et l’eau restent à l’extérieur du serpentin.
+ const hotCoil='M231 204H219C185 204 185 231 219 231S253 257 219 257S185 284 219 284Q245 284 245 304V325'
+ const collection='M245 325C203 325 203 356 242 356S281 388 242 388S203 419 242 419Q265 419 265 453V500'
  const smallA='M189 499H154Q93 499 93 516L101 533'
  const smallB='M221 499Q190 499 169 510L121 533'
  const main='M265 500H298V548H330V560L375 569'
  const steam='M667 520V427'+repeat(4,i=>'q-17 -20 0 -39t0 -39')+'Q666 110 643 110'+toCentre.slice(toCentre.indexOf('H567'))+'H430V112H412'+toLeft.slice(toLeft.indexOf('H372'))+'H231'
- const cider='M253 301V238H271'+warm.slice(warm.indexOf('H538'))+'V242H650V281H618V319H650V357H618V396H650V436H618V512H631'
+ const heating='M270 301V238H271'
+ const cider=warm+'V242H650V281H618V319H650V357H618V396H650V436H618V512H631'
  const back=shadow(245,699,101)+shadow(439,712,73)+shadow(645,738,161,19)+
    metal(740,91,21,403,'steel')+el(750.5,91,10.6,3,'fond')+box(738,144,25,5,1,'iron')+box(738,386,25,5,1,'iron')+
-   pipe(warm,12)+seal(305,238)+pipe(waterIn+'H199',10)+metal(33,111,18,7,'brass')+metal(34,251,16,6,'brass')+seal(127,349,8)+
+   pipe(warm,12)+seal(305,238)+pipe(waterIn,10)+metal(33,111,18,7,'brass')+metal(34,251,16,6,'brass')+seal(125,418,8)+
+   pipe(waterOut,9)+seal(314,344,7)+
    pipe('M446 104H481Q491 104 491 115V154Q491 166 503 166H617',4)+pipe('M554 111V62L568 46',4)+
    pipe('M414 393H380Q310 393 310 426V590Q310 652 370 652H415',7)+
    pipe('M282 329H305Q319 329 319 345V369Q319 387 301 387H271',5)+
@@ -2346,14 +2346,24 @@ function buildColumn(node){
  const cuts=group('ecarts',waterFall('M111 575Q111 591 107 608',107,608,'#ffecb8',3)+line('M112 577Q110 591 114 604','#fff3bd',1.2,'class="fil" stroke-dasharray="3 5"'))
  const heart=group('coeur',waterFall('M375 569Q389 579 390 636',390,636,'#ccfff9',2.6))
  const amber='#ffbc4c',blue='#67d8ff',cream='#fff0ce',pink='#ff9184',violet='#d9adff',aqua='#8affe1',tepid='#afefea'
+ // L'enveloppe ambrée reçoit la chaleur du tube. Les filets montants restent hors du tube.
+ const thermal=group('echange',
+   box(185,191,99,122,8,'bainCidre','stroke="#ffcf78" stroke-width="1.5"')+
+   box(187,193,95,118,7,'glaze')+
+   repeat(3,i=>line('M'+(196+i*28)+' 304q-6 -14 0 -26t0 -26t0 -26t0 -26','#ffde89',2.4,'class="filet-flux courant" opacity=".65" stroke-dasharray="5 21"'))+
+   line(hotCoil,'#ffb03f',15,'opacity=".30"')+line(hotCoil,cream,8,'opacity=".30"'))
  const bath=group('bainEau',box(197,332,88,97,5,'bain','stroke="#aadbff" stroke-width="1.6"')+
-   repeat(5,i=>line('M204 '+(345+17*i)+'q18 -8 37 0t38 0','#98e9ff',2.5,'opacity=".83" stroke-dasharray="4 9" class="filet-flux"'+(i%2?' style="animation-direction:reverse"':''))))
+   repeat(4,i=>line('M'+(210+i*21)+' 422q-5 -12 0 -20t0 -20t0 -20t0 -20','#abf2ff',2.8,'opacity=".83" stroke-dasharray="5 21" class="filet-flux courant"'))+
+   line(collection,'#0e2031',8,'opacity=".75"')+line(collection,'steel',5,'opacity=".94"'))
  // Les lignes colorées sont des repères animés. Le pointillé du raccord amont indique l'incertitude de sa position.
  const routes=[
-   ['f',feed,amber,.00,.075,0],['c',cider,amber,.074,.195,0],['v',steam,cream,.19,.373,1],
-   ['w',waterIn,blue,.0,.125,2],['h',heads,pink,.395,.534,3],['q',tails,violet,.395,.534,5],
+   ['f',feed,amber,.00,.075,0],['i',heating,'chauffeJus',.074,.095,0],
+   ['c',cider,'#ff943d',.095,.195,0],['v',steam,cream,.19,.373,1],
+   ['w',waterIn,blue,.0,.125,2],['o',waterOut,tepid,.125,.158,2],
+   ['p',hotCoil,'vapeurTiede',.073,.148,1],
+   ['h',heads,pink,.395,.534,3],['q',tails,violet,.395,.534,5],
    ['a',smallA,pink,.53,.555,3],['b',smallB,violet,.53,.555,5],
-   ['s',collection,aqua,.405,.543,4],['e',main,aqua,.543,.574,4]
+   ['s',collection,'condensation',.405,.543,4],['e',main,aqua,.543,.574,4]
  ]
  const masks=routes.map(([k,d])=>'<mask id="'+id+'mask'+k+'" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="800">'+line(d,'#fff',18,'pathLength="2000" stroke-dasharray="2000 2000" stroke-dashoffset="2000" id="'+id+'reveal'+k+'"')+'</mask>').join('')
  const paths=routes.map(([k,d,col])=>{
@@ -2363,9 +2373,21 @@ function buildColumn(node){
      (dot?'':line(d,'#fff',2.5,'class="filet-flux" stroke-dasharray="'+(k==='v'?'9 17':'2 11')+'"'))+'</g>'
  }).join('')
  const arrow=(x,y,angle,c,size=1)=>sh('M-7 -7L9 0L-7 7L-4 0Z',c,'stroke="#492007" stroke-width=".6" transform="translate('+x+' '+y+') rotate('+angle+') scale('+size+')"')
- const directions=[group('sensCidre',arrow(791,54,180,amber,1.25)+arrow(307,119,90,amber)+arrow(496,238,0,amber)+arrow(618,339,90,amber)),group('sensVapeur',arrow(665,226,-90,cream)+arrow(529,275,90,cream)+arrow(430,216,-90,cream)+arrow(348,156,90,cream)),group('sensEau',arrow(42,149,90,blue,1.2)+arrow(42,280,90,blue,1.2)+arrow(95,349,0,blue))].join('')
+ // Un filet de condensat descend sur les plateaux, à côté de la vapeur ascendante.
+ const reflux=group('reflux',
+   box(441,131,28,226,9,'plateaux','opacity=".78" stroke="#f1b373" stroke-width="1"')+
+   repeat(4,i=>{
+     const x=i%2?449:461,y=142+i*53
+     return line('M444 '+(y+48)+'h22','#ffce97',2.5,'opacity=".84"')+
+       line('M'+x+' '+y+'v42','#b9f4e3',2,'opacity=".45"')+
+       line('M'+x+' '+y+'v42','#bdfff0',5,'stroke-dasharray="4 22" class="filet-flux" style="animation-delay:-'+i*.27+'s"')
+   })+arrow(455,165,90,'#bffff0',.87)+arrow(455,324,90,'#bffff0',.87))
+ const directions=[
+   group('sensCidre',arrow(791,54,180,amber,1.25)+arrow(307,119,90,amber)+arrow(270,267,-90,'#ffd56d')+arrow(496,238,0,'#ffad52')+arrow(618,339,90,'#ffad52')),
+   group('sensVapeur',arrow(665,226,-90,cream)+arrow(529,275,90,cream)+arrow(430,216,-90,cream)+arrow(348,156,90,cream)),
+   group('sensEau',arrow(42,149,90,blue,1.2)+arrow(42,280,90,blue,1.2)+arrow(95,418,0,blue)+arrow(333,344,0,tepid)+arrow(204,376,-90,'#b5f6ff',.82)+arrow(278,372,-90,'#b5f6ff',.82))
+ ].join('')
  const captions=group('annotation',txt(795,34,'Cidre',24,'#ffd583')+txt(127,34,'Eau du puits',24,'#90e3ff')+
-   txt(224,137,'Chauffe-cidre',22)+line('M159 147H234V170','#dfbc87',1)+el(234,171,2.6,2.6,'#dfbc87')+
    txt(641,785,'Chaudière',25)+
    txt(99,751,'Têtes et',23,'#ffd3c3')+txt(99,778,'queues',23,'#e4c4fc')+
    txt(312,780,'Eau-de-vie',26,'#acfae5'))
@@ -2399,7 +2421,6 @@ function buildColumn(node){
    arrow(437,130,90,cream,1.55)+arrow(435,343,180,cream,1.4)+arrow(435,469,0,aqua,1.4)+arrow(437,685,90,aqua,1.6)+
    repeat(5,i=>bolt(298,207+97*i,3.8)+bolt(576,207+97*i,3.8))+
    txt(127,70,'Eau du puits',34,'#99e4ff')+
-   txt(438,47,'Après le',30,cream)+txt(438,82,'chauffe-cidre',31,cream)+
    txt(726,146,'Eau',33,tepid)+txt(726,182,'réchauffée',33,tepid)+
    txt(174,328,'Eau',32,'#99e4ff')+txt(174,366,'froide',32,'#99e4ff')+
    txt(727,398,'Serpentin',33,cream)+txt(727,436,'en cuivre',33,cream)+
@@ -2407,12 +2428,13 @@ function buildColumn(node){
    txt(437,754,'Eau-de-vie',37,aqua))
  const closeLabels=group('etiquettes',txt(94,669,'Têtes et queues',15.8,'#251307')+txt(310,696,'Eau-de-vie',19,'#132122'))
  const styles='<style>#'+id+' .filet-flux{animation:'+id+'flow .88s linear infinite}#'+id+' .filet-flux.courant{animation-duration:1.04s}#'+id+' .fluxv .filet-flux{animation-duration:1.55s}#'+id+' .fil{animation:'+id+'flow .36s linear infinite}#'+id+' .sillage{transform-box:fill-box;transform-origin:center;animation:'+id+'onde 1.65s ease-out infinite}#'+id+' .gouttelette{animation:'+id+'bulle .61s ease-out infinite}#'+id+' .flamme{transform-origin:50% 100%;transform-box:fill-box;animation:'+id+'feu .42s infinite alternate ease-in-out}#'+id+'.still *{animation:none!important}@media(prefers-reduced-motion:reduce){#'+id+' *{animation:none!important}}@keyframes '+id+'flow{to{stroke-dashoffset:-26}}@keyframes '+id+'onde{from{scale:.22;opacity:1}to{scale:2.45;opacity:0}}@keyframes '+id+'bulle{0%{translate:0 2px;opacity:0}30%{opacity:1}100%{translate:0 -4px;opacity:0}}@keyframes '+id+'feu{from{scale:1 .59;opacity:.7}to{scale:1 1.12;opacity:1}}</style>'
- node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 880 803" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Alambic à colonne de Romilly. La chaudière chauffe à droite. Les vapeurs traversent la colonne centrale puis le réfrigérant à gauche. L’eau du puits arrive par le haut. En coupe, elle circule autour du serpentin et ressort réchauffée. Le sens de circulation et les branchements sont donnés à titre d’exemple. L’arrivée du cidre à droite est supposée. Deux conduites rejoignent la coupelle du bac jaune. Le cœur coule séparément dans le grand bac en inox." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><defs>'+palette+masks+'</defs>'+styles+
-  '<g class="camera">'+back+right+middle+left+tanks+taps+bath+paths+directions+cuts+heart+captions+highlights+closeLabels+'</g>'+waterDetail+'</svg>'
+ node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 880 803" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schéma de l’alambic à colonne de Romilly. À gauche, le cidre récupère la chaleur des vapeurs avant de rejoindre la chaudière à droite. Au centre, les vapeurs montent et du liquide redescend. Dans cet exemple, l’eau du puits arrive par le haut, entre au bas du refroidisseur et ressort en haut. Les tracés illustrent des trajets possibles. Deux becs à gauche versent les têtes et les queues dans une coupelle commune au-dessus du bac jaune. Le cœur coule séparément dans le grand bac en inox." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><defs>'+palette+masks+'</defs>'+styles+
+  '<g class="camera">'+back+right+middle+left+tanks+taps+thermal+bath+paths+reflux+directions+cuts+heart+captions+highlights+closeLabels+'</g>'+waterDetail+'</svg>'
  const svg=node.querySelector('svg'),get=s=>svg.querySelector(s)
  const tracks=routes.map(([k,d,col,start,end,kind])=>[get('#'+id+'reveal'+k),get('.flux'+k),start,end,kind,k])
  const fields=['heat','coeur','ecarts','sensCidre','sensVapeur','sensEau','annotation','etiquettes'].map(c=>get('.'+c))
  const cooler=get('.refroidisseur'), immersion=get('.bainEau')
+ const exchanger=get('.echange'), returnFlow=get('.reflux')
  const spots=Array.from(svg.querySelectorAll('.locator')),camera=get('.camera')
  const limit=t=>Math.max(0,Math.min(1,t)),ease=t=>t*t*(3-2*t)
  function draw(progress,reduce=false,stage=0,zoomOverride=null){
@@ -2423,14 +2445,16 @@ function buildColumn(node){
    camera.style.opacity=detail?'0':'1'
    cooler.style.opacity=detail?'1':'0'
    immersion.style.opacity=String(limit((t-.108)*50)*(stage===2?1:.32)*(1-.9*z))
+   exchanger.style.opacity=String(ease(limit((t-.063)/.048))*(stage===0?.97:stage===1?.71:.21)*(1-z))
+   returnFlow.style.opacity=String(ease(limit((t-.292)/.048))*(stage===1?1:stage===2?.37:.22)*(1-z))
    svg.classList.toggle('rapproche',z>.02)
    camera.setAttribute('transform','translate('+(-8*z)+' '+(-676*z)+') scale('+(1+.84*z)+')')
    for(const [mask,line,start,end,kind,k] of tracks){
      const f=stage===2&&k==='s'?1:limit((t-start)/(end-start))
      mask.setAttribute('stroke-dashoffset',String((1-f)*2000))
-     const pick=stage===kind||(stage===2&&k==='s')||((stage===3||stage===5)&&(k==="a"||k==="b"))
+     const pick=stage===kind||(stage===0&&k==='p')||(stage===2&&(k==='p'||k==='s'))||((stage===3||stage===5)&&(k==="a"||k==="b"))
      const emphasize=k==='a'||k==='b'||k==='e'
-     line.style.opacity=String(Math.min(1,f*30)*(pick ? 1 : emphasize ? .64 : k==='w' ? .74 : stage>=3 ? .27 : .45)*(emphasize ? 1 : 1-.85*z))
+     line.style.opacity=String(Math.min(1,f*30)*(pick ? 1 : emphasize ? .64 : k==='w'||k==='o' ? .74 : stage>=3 ? .27 : .45)*(emphasize ? 1 : 1-.85*z))
    }
    const [heat,drops,splits,c,v,w,details,magnified]=fields
    heat.style.opacity=String(.79+.21*limit((t-.165)*32))
@@ -2438,7 +2462,7 @@ function buildColumn(node){
    splits.style.opacity=String(.65+.35*limit((t-.546)*42))
    c.style.opacity=String(limit((t-.175)*55)*(stage===0?1:.4)*(1-z))
    v.style.opacity=String(limit((t-.36)*42)*(stage===1?1:.4)*(1-z))
-   w.style.opacity=String(limit((t-.14)*58)*(stage===2?1:.55)*(1-z))
+   w.style.opacity=String(limit((t-.153)*58)*(stage===2?1:.55)*(1-z))
    details.style.opacity=String(1-limit(z*3))
    magnified.style.opacity=String(limit((z-.73)*4))
    spots.forEach((g,i)=>g.style.opacity=i===stage?'1':'0')
@@ -2447,7 +2471,7 @@ function buildColumn(node){
  return draw
 }
 
-/* Cuve en résine en coupe, jus de pomme et fermentation. */
+/* Cuve en coupe, jus de pomme et fermentation. */
 function buildTank(node) {
   const id='rtank'+(buildTank.n=(buildTank.n||0)+1)+'_'
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -2574,7 +2598,7 @@ function buildTank(node) {
     rect(166,124,251,280,2,'fibres','opacity=".35"')+
     pipeV(220,121,30,17)+collar(217,133,36,6)+
     rect(167,125,249,277,25,'none','stroke="#fffee6" stroke-width="3" opacity=".49"'))
-  node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 620 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Le jus de pomme remplit la cuve verticale en résine, vue en coupe. La fermentation produit des bulles de gaz carbonique, puis la vanne libère le cidre." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">'+
+  node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 620 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vue en coupe d’une cuve. Dans le jus de pomme, des bulles de gaz carbonique se forment au cours de la fermentation." style="display:block" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">'+
     defs+css+oval(293,510,252,25,'shadow')+oval(294,291,286,247,'halo','class="aura"')+
     foot(157,410,40)+foot(386,410,40)+shell+glass+level+gauge+outlet+
     group('class="out"',path('M556 438Q561 454 560 483H567Q566 451 570 438Z','pour')+
@@ -2762,7 +2786,7 @@ function buildMill(node){
     n(4,i=>bolt(1105+238*(i%2),247+183*Math.floor(i/2),3.7))
  const drum=rack+mantle+cutaway+outlet+face+toCellar
  const style='<style>#moulin .brume{animation:rmmjet .51s linear infinite}#moulin .mousse{animation:rmmair 2.3s linear infinite}#moulin .montee{animation:rmmvis .46s linear infinite}@keyframes rmmvis{to{stroke-dashoffset:-33}}@keyframes rmmjet{to{stroke-dashoffset:-47}}@keyframes rmmair{0%{translate:0 12px;opacity:0}50%{opacity:.63}100%{translate:0 -40px;opacity:0}}@media(prefers-reduced-motion:reduce){#moulin *{animation:none!important}}</style>'
- node.innerHTML='<svg viewBox="0 0 882 630" role="img" aria-label="Un tapis soulève les pommes lavées. Elles tombent au pied de la vis sans fin qui les conduit au broyeur. La pompe envoie la pulpe dans le tambour horizontal. Le jus pressé rejoint les cuves par un tuyau." width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;overflow:hidden" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">'+defs+style+'<svg x="0" y="0" width="882" height="630" overflow="hidden">'+C('ligne',rinse+beltBack+bins+backLift+C('fruits',n(28,i=>apple(13*i+Math.floor(i/4))))+surface+beltFace+frontLift+grinder+crumbs+pump+drum)+'</svg></svg>'
+ node.innerHTML='<svg viewBox="0 0 882 630" role="img" aria-label="Après une courte montée, les pommes tombent au pied de la vis sans fin qui les conduit au broyeur. La pompe envoie la pulpe dans le tambour horizontal. Le jus pressé rejoint les cuves par un tuyau." width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;overflow:hidden" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">'+defs+style+'<svg x="0" y="0" width="882" height="630" overflow="hidden">'+C('ligne',rinse+beltBack+bins+backLift+C('fruits',n(28,i=>apple(13*i+Math.floor(i/4))))+surface+beltFace+frontLift+grinder+crumbs+pump+drum)+'</svg></svg>'
  const get=q=>node.querySelector('.'+q),many=q=>Array.from(node.querySelectorAll(q)),set=(a,val)=>a.setAttribute('transform',val)
  const line=get('ligne'),elevator=many('.taquets rect'),fruitList=many('.fruits use'),wheels=many('.poulie'),millLeft=get('broyageG'),millRight=get('broyageD'),screw=get('helice'),pulp=many('.morceau'),stock=get('reserve'),lift=get('refoulement')
  const clip=a=>Math.min(1,Math.max(0,a)),ease=q=>clip(q)**2*(3-2*clip(q)),nxt=(x,y)=>'translate('+x+' '+y+')',spin=a=>'rotate('+a+')'
@@ -2934,7 +2958,7 @@ function buildTransfer(node){
    rect(x,0,w,h,0,'amber')+oval(x+w/2,1,w*.52,3.8,'#ffda67')+line('M'+x+' 0q13 -2 25 0t25 0t25 0t30 0','#fff2a1',1.5)+
    rep(28,k=>oval(x+w*rnd(),rnd()*4.6-1.6,.64+rnd()*1.8,.7+1.1*rnd(),k%3?'#fff9c6':'#b47400','opacity=".72"'))+
    group('class="impact'+n+'"',rep(3,k=>oval(impact,0,20,3,'none','stroke="#fff9cd" stroke-width="1" class="wave" style="animation-delay:-'+k*.5+'s"'))))
- // La paroi moulée laisse deviner la hauteur du moût sous la résine claire.
+ // Le niveau du moût reste visible à travers la paroi.
  const body='M-81 144Q-81 109 -26 100H26Q81 109 81 144V510Q81 550 16 561L13 567H-13L-16 561Q-81 550 -81 510Z'
  const rib=y=>rect(-83,y,166,10,5,'resin','opacity=".72"')+rect(-83,y,166,10,5,'rib')
  const shell=(i,depth,side,ratio)=>group('class="reservoir"',
@@ -3004,7 +3028,7 @@ function buildTransfer(node){
    return trunk+fork
  }).join('')+rows.map(({bar},d)=>oval(470,bar,13-1.6*d,13-1.6*d,'band')+bolt(470,bar,7-d)).join('')
  const style='<style>#'+id+' .run{animation:'+id+'pour .49s infinite linear}#'+id+' .wave{transform-box:fill-box;transform-origin:center;animation:'+id+'wave 1.5s ease-out infinite}#'+id+'.still *{animation:none!important}@media(prefers-reduced-motion:reduce){#'+id+' *{animation:none!important}}@keyframes '+id+'pour{to{stroke-dashoffset:-36}}@keyframes '+id+'wave{0%{scale:.1;opacity:1}100%{scale:1.9;opacity:0}}</style>'
- node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 940 745" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le moût arrive du cylindre par une conduite qui se divise au-dessus de l’allée. Quatre grandes cuves verticales en résine se remplissent à gauche et quatre à droite." stroke-linecap="round" stroke-linejoin="round" style="display:block"><defs>'+defs+'</defs>'+style+corridor+tanks+feed+distribution+'</svg>'
+ node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="0 0 940 745" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Une conduite amène le moût dans la grange. Le schéma montre quatre grandes cuves de chaque côté de l’allée et illustre leur remplissage." stroke-linecap="round" stroke-linejoin="round" style="display:block"><defs>'+defs+'</defs>'+style+corridor+tanks+feed+distribution+'</svg>'
  const svg=node.querySelector('svg'),get=s=>svg.querySelector('.'+s)
  const vessels=Array.from({length:8},(_,i)=>['liquid','stream','impact','level','needle','light'].map(k=>get(k+i)))
  pipes.forEach((p,i)=>{p.pipe=get('pipe'+i);p.progress=get('progress'+i);p.running=get('running'+i)})
@@ -3124,7 +3148,7 @@ function buildBottling(node){
    prefix+'.pomme .refletVR{fill:'+url('glassJ')+'}'+prefix+'.pomme .ourlet{stroke:#fffde0}'+prefix+'.pomme .piedVerre{stroke:#776c48}'+
    prefix+'.pomme .boisson,'+prefix+'.pomme .mesure rect{fill:'+url('honey')+'}'+
    prefix+' .fleche{animation:'+id+'pulse .65s linear infinite}@keyframes '+id+'pulse{to{stroke-dashoffset:-38}}#'+id+'.fixe .fleche{animation:none}@media(prefers-reduced-motion:reduce){#'+id+' .fleche{animation:none}}</style>'
- node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="256 -6 628 618" style="display:block" role="img" aria-label="La conduite verticale alimente la doseuse. Sur le convoyeur, les bouteilles sont remplies puis fermées et étiquetées." xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+css+support+inlet+g('clip-path="'+url('rail')+'"',rep(6,unit))+belt+jet+dose+closer+'</svg>'
+ node.innerHTML='<svg id="'+id+'" width="100%" height="100%" viewBox="256 -6 628 618" style="display:block" role="img" aria-label="L’animation illustre le remplissage et la fermeture des bouteilles dans l’atelier." xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+css+support+inlet+g('clip-path="'+url('rail')+'"',rep(6,unit))+belt+jet+dose+closer+'</svg>'
  const svg=node.querySelector('svg'),get=s=>svg.querySelector('.'+s),seq=(s,n)=>Array.from({length:n},(_,i)=>get(s+i))
  const parts=Object.fromEntries(['arrivee','vanne','aiguille','mesure','bec','poussoir','filetCidre','tapis'].map(k=>[k,get(k)]))
  const rollers=seq('galet',11),items=seq('bouteille',6),liquid=seq('cidre',6),caps=seq('bouchon',6),papers=seq('etiquette',6)
@@ -3135,7 +3159,7 @@ function buildBottling(node){
   if(previous!==juice){
    previous=juice
    svg.classList.toggle('pomme',juice)
-   svg.setAttribute('aria-label',(juice?'Le jus de pomme':'Le cidre')+' descend par la conduite verticale et entre dans la doseuse. Sur le convoyeur, les bouteilles sont remplies puis fermées et étiquetées.')
+   svg.setAttribute('aria-label',(juice?'Le jus de pomme':'Le cidre')+' rejoint l’embouteilleuse. L’animation illustre le remplissage et la fermeture des bouteilles.')
   }
   if(reduce)t=t<.34?.2:t<.72?.516:.999
   svg.classList.toggle('fixe',reduce)
@@ -3169,48 +3193,42 @@ function buildBottling(node){
  return draw
 }
 
-/* Évocation du « secret » de la maison, sans schéma technique du filtre. */
+/* Filtration illustrée, avec une seule circulation du cidre. */
 function buildFilter(node){
  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
  const line=(d,c,w,a='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" '+a+'/>'
- const grad=(k,s,v=false)=>'<linearGradient id="secret-'+k+'" '+(v?'x2="0" y2="1"':'')+'>'+s.split(' ').map((c,i,p)=>'<stop offset="'+i/(p.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
- const pipe=(d,cl)=>line(d,'#130d07',28)+line(d,'#9b896f',24)+line(d,'#e1cfa9',19)+line(d,'#38241b',15)+
-   '<g class="'+cl+'">'+line(d,'#f8aa2d',13)+line(d,'#fff7b2',4,'stroke-dasharray="14 8 3 12" class="passe"')+'</g>'
- const metal='url(#secret-laiton)',band='url(#secret-bande)'
+ const grad=(k,s,v=false)=>'<linearGradient id="filtre-'+k+'" '+(v?'x2="0" y2="1"':'')+'>'+s.split(' ').map((c,i,p)=>'<stop offset="'+i/(p.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
+ const pipe=d=>line(d,'#130d07',28)+line(d,'#9b896f',24)+line(d,'#e1cfa9',19)+line(d,'#38241b',15)+
+   line(d,'#f8aa2d',13)+line(d,'#fff7b2',4,'stroke-dasharray="14 8 3 12" class="passe"')
+ const metal='url(#filtre-laiton)',band='url(#filtre-bande)'
  const bolt=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+band+'" stroke="#372411" stroke-width="1.5"/>'
  const rect=(x,y,w,h,rf,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rf+'" fill="'+c+'"/>'
  const rim=y=>rect(245,y,330,24,7,band)+repeat(10,i=>bolt(258+33.8*i,y+12,4.7))
- const strands=repeat(51,i=>{
-   const x=276+i*5.35,s=Math.sin(i*28)*8.5
-   const d='M'+x+' 108q'+s+' 27 0 54t0 54t0 54t0 54t0 54t0 54t0 54'
-   return line(d,i%3?'#e7c479':'#fff3cc',2.4,'opacity="'+(.45+.28*Math.sin(i))+'"')+
-    (i%2?'':line(d,'#ffec96',2.3,'class="passe filament" stroke-dasharray="3 71" style="animation-delay:-'+i*.73+'s"'))
- })
- node.innerHTML='<svg viewBox="0 0 820 640" width="100%" height="100%" role="img" aria-label="Le filtre de la maison, évoqué par quelques filaments derrière un cache." xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><defs>'+
+ const pommeRomilly="<g transform=\"translate(410 302) scale(.645) translate(-78 -59)\" aria-hidden=\"true\"><defs><linearGradient id=\"filtre-cr-or\" gradientUnits=\"userSpaceOnUse\" x1=\"7\" y1=\"8\" x2=\"105\" y2=\"119\"><stop stop-color=\"#a16b2e\"/><stop offset=\".19\" stop-color=\"#fff3ba\"/><stop offset=\".36\" stop-color=\"#e4b46a\"/><stop offset=\".55\" stop-color=\"#ba813d\"/><stop offset=\".68\" stop-color=\"#f2cb82\"/><stop offset=\".79\" stop-color=\"#ffe2a1\"/><stop offset=\"1\" stop-color=\"#bd8740\"/></linearGradient><path id=\"filtre-cr-lettres\" d=\"M76 30 56 24 30 50 57 103 116 104 119 107 50 116 21 48 45 8 78 26ZM75 40 81 39 63 100 57 100 51 88ZM61 96 68 66 55 88ZM77 34 79 31 111 10 116 11 136 47 119 76 115 69 117 64 124 43 109 29 100 32 82 38 76 38ZM109 24 108 18 91 31ZM115 26 125 35 114 18ZM126 49 124 62 132 49ZM103 52 108 53 140 110 120 109ZM124 105 132 106 119 83Z\" fill-rule=\"nonzero\"/><clipPath id=\"filtre-cr-biseaux\"><use href=\"#filtre-cr-lettres\"/></clipPath></defs><use href=\"#filtre-cr-lettres\" transform=\"translate(.1 .8)\" fill=\"#573e1b\" stroke=\"#3d2c19\" stroke-width=\".34\"/><use href=\"#filtre-cr-lettres\" fill=\"url(#filtre-cr-or)\" stroke=\"#ffedc5\" stroke-width=\".35\"/><g clip-path=\"url(#filtre-cr-biseaux)\"><path d=\"M78 26 45 8 56 24ZM50 116 119 107 57 103ZM116 11 136 47 124 43ZM103 52 108 53 140 110Z\" fill=\"#ffefb5\" opacity=\".34\"/><path d=\"M45 8 21 48 30 50ZM21 48 50 116 57 103ZM136 47 119 76 124 43Z\" fill=\"#56360c\" opacity=\".28\"/></g><g class=\"filtre-cr-feuille\"><path d=\"M78 27L86 7 105 0 108.5 4.5Z\" fill=\"url(#filtre-cr-or)\" stroke=\"#ffe8b6\" stroke-width=\".36\" stroke-linejoin=\"round\"/><path d=\"M78 27L105 0 108.5 4.5Z\" fill=\"#fff3b1\" opacity=\".52\"/></g><g class=\"filtre-cr-bas\"><path d=\"M0 116L8 100 40 101.5 41.3 104.5Z\" fill=\"url(#filtre-cr-or)\" stroke=\"#ffe7b0\" stroke-width=\".34\"/><path d=\"M0 116L8 100 40 101.5Z\" fill=\"#fff1ba\" opacity=\".31\"/></g></g>"
+ const raccord=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
+   rect(-15,-21,30,42,4,band)+rect(-7,-27,14,54,4,metal)+
+   bolt(0,-20,3.8)+bolt(0,20,3.8)+'</g>'
+ const pied=x=>rect(x-14,488,28,92,4,metal)+rect(x-26,565,52,15,4,band)
+ node.innerHTML='<svg viewBox="0 0 820 640" width="100%" height="100%" role="img" aria-label="Illustration de la filtration du cidre. Une conduite entre dans le filtre orné de la pomme CR, une autre en ressort." xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><defs>'+
    grad('laiton','382013 966033 fce3ac 976130 512a16 361a0c 9c5e25 f2b666 552b11')+
    grad('bande','321b0c ffd496 9d653a 58361d 331e0d a56c33',true)+
    grad('verre','2b1d0f 795429 2f190f 160d0a 5c391c 1a0e06')+
+   grad('ambre','421e0a 9b4911 e6a33d b05c19 883608 5a2506 2e160b 71340a 361609')+
    grad('velours','0b1711 2b4333 1d2f22 13231c 0a150e')+
-   '</defs><ellipse cx="410" cy="608" rx="202" ry="15" fill="#100601" opacity=".58"/>'+
-   pipe('M10 330H105','toujours')+pipe('M105 330V119Q105 76 147 76H410V111','parFiltre')+
-   pipe('M410 501V524H675Q715 524 715 479V330','parFiltre')+
-   pipe('M105 330V553Q105 594 146 594H672Q715 594 715 552V330','bypass')+pipe('M715 330H810','toujours')+
-   repeat(2,i=>'<g transform="translate('+(105+i*610)+' 330)">'+bolt(0,0,29)+
-     '<circle r="20" fill="#161c16"/>'+line('M0 0V-16','#facc78',7,'class="aiguilleFiltre"')+bolt(0,0,7)+'</g>')+
-   rect(256,96,308,406,33,metal)+rect(270,119,280,366,14,'url(#secret-verre)')+
-   '<g class="parFiltre">'+strands+'</g>'+rect(271,122,278,363,11,'#ffffff0d')+
+   '</defs><ellipse cx="410" cy="579" rx="211" ry="15" fill="#100601" opacity=".58"/>'+
+   pipe('M16 302H91Q133 302 133 260V205Q133 163 175 163H266')+
+   pipe('M554 437H645Q687 437 687 395V344Q687 302 729 302H804')+
+   raccord(236,163)+raccord(584,437)+pied(298)+pied(522)+
+   rect(256,96,308,406,33,metal)+rect(270,119,280,366,14,'url(#filtre-verre)')+
+   rect(271,122,278,363,11,'url(#filtre-ambre)')+rect(271,122,278,363,11,'#ffffff0d')+
    line('M290 131V475','#fffbe135',13)+line('M296 131V475','#fffbe129',3)+
-   rim(94)+rim(477)+rect(250,220,320,165,14,'url(#secret-velours)')+rim(208)+rim(373)+
+   rim(94)+rim(477)+rect(250,220,320,165,14,'url(#filtre-velours)')+rim(208)+rim(373)+
    '<circle cx="410" cy="302" r="85" fill="'+metal+'" stroke="#201309" stroke-width="3"/>'+
    '<circle cx="410" cy="302" r="73" fill="#192a20" stroke="#f0c77b" stroke-width="2"/>'+
    repeat(24,i=>'<circle cx="410" cy="236" r="1.9" fill="#e1ae65" transform="rotate('+(15*i)+' 410 302)"/>')+
-   line('M411 283C375 264 365 301 385 329C398 348 403 336 411 336C421 336 427 346 438 329C458 296 445 266 411 283Z','#efc879',4)+
-   '<path d="M412 275Q414 250 436 257Q435 274 412 275ZM406 275L395 256L402 255L410 275ZM405 313A10 10 0 1 1 416 313L420 325H401Z" fill="#edbe6e"/>'+
-   '</svg>'
+   pommeRomilly+'</svg>'
  const svg=node.querySelector('svg')
- return (t,filter)=>{
-   svg.classList.toggle('contourne',!filter)
-   svg.setAttribute('aria-label',filter?'Le filtre de la maison, évoqué par quelques filaments derrière un cache.':'Le cidre contourne le filtre par la conduite du bas.')
+ return t=>{
    svg.style.transform='scale('+(reduced.matches?1:.94+.06*Math.sin(t*Math.PI))+')'
  }
 }
@@ -3233,10 +3251,11 @@ const apples=Array.from({length:28},(_,i)=>{
  const x=.32+(i+rnd())*.79/28
  return {a:make($('.pommes-sol'),'sprite'),x,start:Math.max(-.13,(x-.45)*.49-rnd()*.12),base:.87+rnd()*.036,size:.74+rnd()*.66,high:rnd()*.29,rot:(rnd()-.5)*122,land:i%4===0}
 })
-const leaves=Array.from({length:10},(_,i)=>{
+const orchardLeafCount=5
+const leaves=Array.from({length:orchardLeafCount},(_,i)=>{
  let a=make($('.feuillage'),'sprite leaf')
  a.classList.add('ton'+[1,2,0,0,3,0][i%6])
- return {a,x:(i+rnd())/10,y:rnd(),m:rnd()*3+4,spin:rnd()*360,size:rnd()*.67+.48}
+ return {a,x:(i+rnd())/orchardLeafCount,y:rnd(),m:rnd()*3+4,spin:rnd()*360,size:rnd()*.67+.48}
 })
 let width,height,carW,treeW,farmW,align,startY,run,compact
 function measure(){
@@ -3271,18 +3290,18 @@ function drive(t){
  for(const o of leaves){
   const u=(o.x+t*(1.08+o.size*.76))%1
   const p=.13+.63*o.y+.18*u-.126*Math.sin(Math.PI*u)+.065*Math.sin(o.m*u+o.spin)
-  const x=(u*1.26-.13)*width
+  const x=(1.13-u*1.26)*width
   const y=(compact?.32+p*.64:p)*height
   const visible=(1-smooth(t,.82,1))*smooth(u,.005,.105)*(1-smooth(u,.9,.99))
   o.a.style.opacity=String(reduced.matches?0:visible*.91)
-  o.a.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+(o.spin+360*u)+'deg) rotateY('+(55*Math.sin(u*11+o.m))+'deg)'
+  o.a.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+(o.spin-360*u)+'deg) rotateY('+(55*Math.sin(u*11+o.m))+'deg)'
  }
  const enRoute=t>.575
  if(trees.classList.contains('en-route')!==enRoute){
   trees.classList.toggle('en-route',enRoute)
   anim(harvestCopy,[{opacity:.08,translate:'0 14px'},{opacity:1,translate:'0 0'}],440)
   $('h2',harvestCopy).innerHTML=enRoute?'En route<br><em>pour le pressoir.</em>':'Un automne<br><em>à Romilly.</em>'
-  $('p:not(.surtitre)',harvestCopy).textContent=enRoute?'La remorque pleine rejoint la ferme. Les pommes quittent le verger pour être triées et lavées.':'Les pommes mûres tombent dans l’herbe. Entre les rangs de pommiers, la ramasseuse les cueille au sol.'
+  $('p:not(.surtitre)',harvestCopy).textContent=enRoute?'La remorque quitte le verger, chargée de pommes. Direction la ferme, où les fruits seront pressés.':'Les pommes mûres tombent dans l’herbe. Entre les rangs de pommiers, la ramasseuse les cueille au sol.'
  }
  harvestCopy.style.opacity=1
  $('.molette').style.opacity=String(1-smooth(t,.015,.11))
@@ -3295,16 +3314,9 @@ function press(t){
 }
 const drawLeft=buildColumn($('#alambicSalle'))
 const drawRight=buildBottling($('#ligneSalle')),drawLine=buildBottling($('#embouteilleuse'))
-const stopsLine=[.19,.49,.965],drawFilter=buildFilter($('#filtreSecret'))
-let filtered=true
-function filterView(t){
- pressed('[data-filter]',filtered?0:1)
- drawFilter(t,filtered)
- put('#secretTexte',filtered?'On devine de fins « spaghettis » derrière la paroi. La maison garde son secret… À la sortie, le cidre prend la direction de l’alambic ou de l’embouteilleuse.':'Quand la filtration est inutile, le cidre passe par la conduite du bas. Il rejoint ensuite l’alambic à gauche ou l’embouteilleuse à droite.')
-}
+const stopsLine=[.19,.49,.965],drawFilter=buildFilter($('#filtreCidre'))
 let appleJuice=false,stepLine=.19
 function room(t){
- put('#entree-atelier',filtered?'À la sortie du filtre':'En direct de la grange')
  drawLeft(.612+t*.28,reduced.matches,0,false)
  drawRight(.31+.68*t,reduced.matches,false)
 }
@@ -3315,23 +3327,23 @@ function bottling(t){
  pressed('[data-boisson]',appleJuice?1:0)
  drawLine(t,reduced.matches,appleJuice)
  const drink=appleJuice?'Le jus de pomme':'Le cidre'
- const start=appleJuice?'Le jus de pomme rejoint la même petite ligne que le cidre. Il est embouteillé sans fermenter.':(filtered?'Après filtration, le cidre arrive à droite de l’atelier.':'Le cidre arrive directement à droite de l’atelier.')+' L’embouteilleuse et l’alambic ont chacun leur arrivée.'
- put('#enBouteille',[start,drink+' arrive à la petite embouteilleuse. Le convoyeur place chaque bouteille sous le bec et le remplissage démarre automatiquement.',appleJuice?'La machine ferme les bouteilles de jus de pomme. Le jus est mis en bouteille sans passer par la fermentation du cidre.':'Les bouteilles sont fermées et étiquetées. La prise de mousse naturelle donne au cidre ses fines bulles.'][k])
+ const start=appleJuice?'Le jus de pomme rejoint la même petite ligne que le cidre. Il est embouteillé sans fermenter.':'À droite de l’atelier, le cidre rejoint la petite embouteilleuse de la ferme.'
+ put('#enBouteille',[start,drink+' s’écoule du bec de l’embouteilleuse et remplit les bouteilles une à une.',appleJuice?'Une fois remplies, les bouteilles de jus de pomme sont fermées.':'Une seconde fermentation en bouteille donne au cidre ses fines bulles naturelles.'][k])
 }
 const pointsFruits=[.09,.24,.425,.595,.767,.955],pointsJus=[.055,.265,.535,.93]
 const textesFruits=[
- 'À la ferme, on trie les pommes avant de les laver. L’eau emporte la terre et les brins d’herbe restés sur la peau.',
- 'Un petit tapis sort les pommes de l’eau. Au bout de cette courte montée, elles retombent au pied de la vis sans fin.',
+ 'À leur arrivée à la ferme, les pommes sont encore entières. On les prépare pour le broyage.',
+ 'Après une courte montée, les pommes retombent au pied de la vis sans fin.',
  'Les pommes se glissent entre les spires de la vis. En tournant, elle les remonte jusqu’au broyeur.',
  'Les pommes tombent dans le broyeur. Il déchire la peau et réduit la chair en petits morceaux. Cette pulpe s’appelle la râpure.',
- 'Sous le broyeur, la pompe récupère la râpure et la pousse dans le tuyau qui alimente le tambour horizontal.',
- 'Le tambour tourne sur son axe horizontal. À chaque tour, la pulpe se soulève et retombe en cascade avant le pressage.'
+ 'À la sortie du broyeur, une pompe envoie la râpure vers le tambour horizontal.',
+ 'Le tambour tourne sur un axe horizontal. La vue en coupe illustre le mouvement de la pulpe.'
 ]
 const textesJus=[
- 'Quatre hautes cuves en résine à gauche, quatre à droite. L’allée traverse la grange entre les deux rangées.',
- 'Depuis le tambour horizontal, le moût suit le tuyau jusqu’à la grange. La conduite monte au-dessus des cuves.',
- 'De part et d’autre de l’allée, les branches de la conduite desservent les deux rangées de cuves.',
- 'Le jus remplit les cuves en résine. Les jauges indiquent le niveau dans chacune d’elles.'
+ 'Dans la grange, deux rangées de hautes cuves bordent l’allée centrale.',
+ 'Une conduite transporte le moût jusqu’aux cuves de la grange.',
+ 'Sur le schéma, suivez le jus jusqu’aux quatre cuves de chaque côté de l’allée.',
+ 'Les repères sur le dessin permettent de suivre la montée du jus dans chaque cuve.'
 ]
 function preparation(t){
  if(moulin.parentElement!==plans[1])plans[1].append(moulin)
@@ -3351,12 +3363,12 @@ function transferer(t){
  pressed('[data-jus]',k);put('#dansLaGrange',textesJus[k])
 }
 const phases=[
- 'Le cidre se réchauffe à gauche, puis descend les plateaux de droite vers la chaudière. Le pointillé indique son arrivée supposée.',
- 'À droite, la chaudière chauffe le cidre. Les vapeurs remontent, passent dans la colonne centrale puis gagnent le serpentin à gauche.',
- 'Le cidre capte une partie de la chaleur des vapeurs. L’eau du puits, qui arrive par le haut, poursuit le refroidissement sans se mêler à l’eau-de-vie.',
+ 'À gauche, le cidre capte la chaleur des vapeurs à travers le cuivre. Il descend ensuite vers la chaudière à droite.',
+ 'Dans la colonne centrale, les vapeurs montent. Une partie se condense et redescend en gouttes. C’est le reflux.',
+ 'L’eau du puits arrive par le haut. Elle complète le refroidissement sans se mêler à l’eau-de-vie.',
  'Les têtes, riches en composés très volatils, sont écartées. À gauche, deux petits tuyaux débouchent dans la même coupelle.',
  'Le cœur coule par le bec de droite dans le grand bac en inox. Seule cette eau-de-vie limpide rejoint les fûts de chêne.',
- 'Les queues sont prélevées au bas de la colonne centrale. Elles rejoignent les têtes dans le bac jaune, à gauche.'
+ 'À gauche, les queues rejoignent les têtes dans le bac jaune. Le cœur est recueilli à part.'
 ]
 const lectureAlambic=[.202,.388,.533,.682,.926,.766]
 const zoomButton=$('#loupeAlambic')
@@ -3381,8 +3393,8 @@ function column(t){
    const selected=String(+b.dataset.phase===k)
    if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected)
  })
- put('.distillation .surtitre',waterCut?'← L’atelier · Refroidisseur en coupe':'← L’atelier · À gauche · Distillation continue')
- put('#explication',waterCut?'Dans cet exemple, l’eau froide remonte autour du serpentin et ressort réchauffée. Le tracé exact des conduites de Romilly reste à confirmer.':phases[k])
+ put('.distillation .surtitre',waterCut?'← L’atelier · Refroidisseur en coupe':'← L’atelier · À gauche · Alambic à colonne')
+ put('#explication',waterCut?'Dans cet exemple, l’eau froide entre en bas, remonte autour du serpentin et ressort réchauffée par le haut.':phases[k])
  zoomButton.classList.toggle('rapproche',close)
  put('#loupeAlambic span',close?'Vue d’ensemble':k===2?'Voir le serpentin en coupe':'Voir les deux bacs')
 }
@@ -3413,7 +3425,7 @@ function fillOak(t){
  $('#bonde').style.opacity=flow
  $('#niveau .onde').style.visibility=flow>.1?'visible':'hidden'
  const old=t>.546
- put('#dansLeFut',old?'Au fil des années, le chêne donne au calvados sa robe ambrée. Aux arômes de pomme viennent se mêler des notes de vanille et d’épices.':'L’eau-de-vie encore claire rejoint le fût par une ouverture, la bonde. Le bois commence alors à l’imprégner de ses arômes.')
+ put('#dansLeFut',old?'Au fil des années, le chêne donne au calvados sa robe ambrée. Aux arômes de pomme viennent se mêler des notes de vanille et d’épices.':'Encore incolore, l’eau-de-vie commence son vieillissement en fût de chêne. Au contact du bois, sa couleur évolue.')
  pressed('[data-patine]',old?1:0)
 }
 const ages=[33,32,50,69],carafes=$('.carafes')
@@ -3463,11 +3475,11 @@ function transition(z){
 const scenes=[drive,preparation,press,transferer,t=>{
  const showFilter=t>=.53
  $('.avant-filtre').hidden=showFilter
- $('.option-filtre').hidden=!showFilter
- if(showFilter)return filterView((t-.53)/.47)
+ $('.scene-filtre').hidden=!showFilter
+ if(showFilter)return drawFilter((t-.53)/.47)
  t=t/.53
  drawTank(.48+.52*t,reduced.matches)
- put('#enCuve',t<.48?'À l’intérieur des cuves, les levures commencent à transformer le sucre des pommes en alcool. Des bulles apparaissent.':'Au fil des semaines, le moût devient du cidre. Les petites bulles de gaz carbonique témoignent de la fermentation. Le cidre à distiller et celui à mettre en bouteille suivent ensuite deux circuits distincts.')
+ put('#enCuve',t<.48?'À l’intérieur des cuves, les levures commencent à transformer le sucre des pommes en alcool. Des bulles apparaissent.':'En fermentant, le moût devient du cidre. Une partie du cidre sera mise en bouteille, l’autre sera distillée.')
 },room,bottling,column,()=>{},fillOak,cellar]
 const defaults=[.26,.425,.76,.93,.35,.5,.49,lectureAlambic[0],.26,.38,.09]
 const positions=[0,at(0,.575),...cuts.slice(1)]
@@ -3569,7 +3581,6 @@ $$('[data-destination]').forEach(b=>b.onclick=()=>{
 $$('[data-boisson]').forEach(b=>b.onclick=()=>{
  stop();appleJuice=b.dataset.boisson==='jus';bottling(stepLine)
 })
-$$('[data-filter]').forEach((b,i)=>b.onclick=()=>{stop();filtered=i===0;filterView(.56)})
 $$('[data-ligne]').forEach((b,i)=>b.onclick=()=>seek(6,stopsLine[i]))
 $$('[data-phase]').forEach(b=>b.onclick=()=>{switchView();zoomChoice=null;seek(7,lectureAlambic[+b.dataset.phase])})
 $$('[data-patine]').forEach((b,i)=>b.onclick=()=>seek(9,[.372,.88][i]))
@@ -3603,8 +3614,14 @@ function ouvrirEtape(){
  seek(7,lectureAlambic[location.hash==='#collecte'?4:0])
 }
 window.addEventListener('hashchange',ouvrirEtape)
-if(document.readyState==='complete')ouvrirEtape()
-else window.addEventListener('load',ouvrirEtape,{once:true})
+// Laisser le navigateur restaurer le défilement avant de cadrer le chapitre demandé.
+function cadrerAuChargement(){
+ const chapitre=location.hash
+ if(!chapitre)return
+ requestAnimationFrame(()=>{if(location.hash===chapitre)ouvrirEtape()})
+}
+if(document.readyState==='complete')cadrerAuChargement()
+else window.addEventListener('pageshow',cadrerAuChargement,{once:true})
 
 /* Le défilement donne une impulsion au vent. La rafale poursuit sa course,
    même si l'on relâche la molette ou si le tracteur se déplace en sens inverse. */
@@ -3631,8 +3648,8 @@ function orchardWind(){
    avoid=[intro,invite,rail,band,copy[currentPlan]].filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.bottom>ceiling&&r.top<screenH)
  }
  function burst(now){
-   const narrow=screenW<730,cap=narrow?13:18
-   const count=Math.min(cap-active.length,narrow?8:12)
+   const narrow=screenW<730,cap=narrow?6:9
+   const count=Math.min(cap-active.length,narrow?4:6)
    if(count<2)return
    const shift=gust++%3
    const arc=[.62,.76,.53][shift]
@@ -3669,6 +3686,8 @@ function orchardWind(){
    const dt=Math.max(0,Math.min(64,now-lastPaint));lastPaint=now
    boost*=Math.exp(-dt/325)
    const h=screenH-ceiling
+   // Sur l’accueil la brise va vers la droite. Dans le verger elle va à la rencontre du tracteur.
+   const wind=scrollY>=startY?-1:1
    for(let i=active.length-1;i>=0;i--){
       const f=active[i]
       if(now<f.lag)continue
@@ -3677,7 +3696,16 @@ function orchardWind(){
       if(u>=1){remove(i);continue}
       const angle=f.phase+f.swirl*u,arc=Math.sin(u*Math.PI)
       const p=u+.029*(Math.sin(angle)-Math.sin(f.phase))
-      const x=screenW*(f.entry+(1.13-f.entry)*p)
+      // Inverser le mouvement des feuilles déjà en vol sans les déplacer brusquement.
+      if(f.x===undefined){
+         f.x=wind<0?1-f.entry:f.entry
+         f.direction=wind
+         f.progress=0
+      }
+      f.direction+=(wind-f.direction)*(1-Math.exp(-dt/105))
+      f.x+=f.direction*(1.13-f.entry)*(p-f.progress)
+      f.progress=p
+      const x=screenW*f.x
       const y=ceiling+h*(f.y+u*.094-f.lift*arc+f.amp*Math.sin(angle)+.027*Math.sin(angle*2.15))
       const spin=f.angle+360*f.roll*u+27*Math.sin(angle)
       const tilt=59*Math.sin(angle*1.35), lean=32*Math.cos(angle*.92)
